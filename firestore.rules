@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /appointments/{appointmentId} {
+      // Patients can submit appointment or lab collection requests
+      allow create: if request.resource.data.keys().hasAll([
+        'patientName', 'phone', 'department', 'preferredDate', 'status'
+      ]);
+      // Restrict reads/updates to authenticated staff or adjust for your reception auth
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}
