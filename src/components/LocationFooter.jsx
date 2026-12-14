@@ -1,7 +1,7 @@
 import { MapPin, PhoneCall, Mail, Clock, ExternalLink, ShieldCheck } from 'lucide-react';
 import { UI_TEXT } from '../data/translations';
 
-export default function LocationFooter({ lang, settings }) {
+export default function LocationFooter({ lang, settings, onOpenAdmin }) {
   const t = UI_TEXT[lang];
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     'Healton Hospital Bazar Samiti Road Near Maa Raktmala Sthan Jhanjharpur Bihar 847404'
@@ -28,11 +28,20 @@ export default function LocationFooter({ lang, settings }) {
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600">
-              <ShieldCheck className="w-4 h-4 text-[#0f7b43]" />
-              <span>
-                {settings.llpName} • Reg. LLPIN: {settings.llpin}
-              </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600">
+                <ShieldCheck className="w-4 h-4 text-[#0f7b43]" />
+                <span>
+                  {settings.llpName} • Reg. LLPIN: {settings.llpin}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="text-xs font-semibold text-slate-500 hover:text-[#0e1d5b] underline cursor-pointer"
+              >
+                Staff / Admin Login
+              </button>
             </div>
           </div>
 

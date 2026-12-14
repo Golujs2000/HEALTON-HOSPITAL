@@ -1,7 +1,7 @@
 import { Stethoscope, CheckCircle2, Clock, PhoneCall } from 'lucide-react';
 import { UI_TEXT } from '../data/translations';
 
-export default function DoctorsSection({ lang, doctors, settings }) {
+export default function DoctorsSection({ lang, doctors, settings, onOpenDoctorsPage }) {
   const t = UI_TEXT[lang];
 
   return (
@@ -35,9 +35,15 @@ export default function DoctorsSection({ lang, doctors, settings }) {
                         <Stethoscope className="w-7 h-7" />
                       </div>
                       <div>
-                        <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e1d5b]">
-                          {name}
-                        </h3>
+                        <button
+                          type="button"
+                          onClick={onOpenDoctorsPage}
+                          className="text-left group cursor-pointer"
+                        >
+                          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e1d5b] group-hover:text-[#0f7b43] group-hover:underline">
+                            {name}
+                          </h3>
+                        </button>
                         <p className="text-sm font-bold text-[#0f7b43]">{doc.degree}</p>
                         <p className="text-xs sm:text-sm text-slate-600">{specialty}</p>
                       </div>

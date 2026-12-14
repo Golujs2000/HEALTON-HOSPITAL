@@ -1,7 +1,7 @@
 import { PhoneCall, MessageCircle, CalendarPlus } from 'lucide-react';
 import { UI_TEXT } from '../data/translations';
 
-export default function MobileStickyBar({ lang, settings }) {
+export default function MobileStickyBar({ lang, settings, onBookClick }) {
   const t = UI_TEXT[lang];
   const whatsappUrl = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
     lang === 'hi'
@@ -29,13 +29,14 @@ export default function MobileStickyBar({ lang, settings }) {
         {t.stickyWhatsapp}
       </a>
 
-      <a
-        href="#book-opd"
-        className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0e1d5b] text-white text-xs font-extrabold"
+      <button
+        type="button"
+        onClick={onBookClick}
+        className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0e1d5b] text-white text-xs font-extrabold cursor-pointer"
       >
         <CalendarPlus className="w-4 h-4" />
         {t.stickyBook}
-      </a>
+      </button>
     </div>
   );
 }

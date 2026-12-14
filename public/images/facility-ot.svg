@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg-fot" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="lamp-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ECFDF5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sh-fot" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0E1D5B" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-fot)"/>
+  <!-- Light Cone -->
+  <path d="M228 118 L148 250 H492 L412 118 Z" fill="url(#lamp-glow)"/>
+  <!-- Twin Overhead Surgical LED Lamps -->
+  <g filter="url(#sh-fot)">
+    <rect x="306" y="28" width="28" height="44" rx="4" fill="#0E1D5B"/>
+    <path d="M210 112 C210 76, 430 76, 430 112 Z" fill="#FFFFFF" stroke="#0E1D5B" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="272" cy="112" r="10" fill="#34D399"/>
+    <circle cx="320" cy="112" r="12" fill="#0F7B43"/>
+    <circle cx="368" cy="112" r="10" fill="#34D399"/>
+  </g>
+  <!-- Hydraulic Operating Table -->
+  <g filter="url(#sh-fot)">
+    <rect x="168" y="230" width="304" height="24" rx="10" fill="#0F7B43"/>
+    <rect x="184" y="212" width="272" height="18" rx="8" fill="#FFFFFF" stroke="#0E1D5B" stroke-width="3.5"/>
+    <rect x="294" y="254" width="52" height="50" rx="4" fill="#0E1D5B"/>
+    <rect x="242" y="302" width="156" height="16" rx="8" fill="#0E1D5B"/>
+  </g>
+  <!-- Left O2 Anesthesia Cylinder -->
+  <g filter="url(#sh-fot)">
+    <rect x="64" y="156" width="54" height="148" rx="22" fill="#FFFFFF" stroke="#0E1D5B" stroke-width="4"/>
+    <rect x="64" y="156" width="54" height="36" rx="16" fill="#0F7B43"/>
+    <text x="91" y="246" text-anchor="middle" fill="#0E1D5B" font-family="Inter, sans-serif" font-size="20" font-weight="800">O₂</text>
+  </g>
+  <!-- Right Vital Signs ECG Monitor -->
+  <g filter="url(#sh-fot)">
+    <rect x="494" y="124" width="112" height="96" rx="14" fill="#0E1D5B" stroke="#93C5FD" stroke-width="3"/>
+    <path d="M508 174 H526 L534 152 L544 194 L554 166 L562 174 H592" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="550" y="148" text-anchor="middle" fill="#A7F3D0" font-family="Inter, sans-serif" font-size="13" font-weight="700">HR 72 • OT</text>
+  </g>
+</svg>

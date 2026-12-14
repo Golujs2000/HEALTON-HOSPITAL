@@ -20,7 +20,7 @@ const FACILITY_ICONS = {
   HandHeart,
 };
 
-export default function HeroSection({ lang, settings }) {
+export default function HeroSection({ lang, settings, onOpenFacilities, onBookClick }) {
   const t = UI_TEXT[lang];
   const whatsappUrl = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
     lang === 'hi'
@@ -60,13 +60,14 @@ export default function HeroSection({ lang, settings }) {
                 {t.callNow}: {settings.phone1}
               </a>
 
-              <a
-                href="#book-opd"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0f7b43] hover:bg-[#0c6637] text-white font-bold text-sm sm:text-base shadow-sm transition-colors"
+              <button
+                type="button"
+                onClick={onBookClick}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0f7b43] hover:bg-[#0c6637] text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer"
               >
                 <CalendarCheck className="w-5 h-5" />
                 {t.bookToken}
-              </a>
+              </button>
 
               <a
                 href={whatsappUrl}
@@ -105,27 +106,49 @@ export default function HeroSection({ lang, settings }) {
 
         {/* 5 Core Facilities Strip */}
         <div className="mt-10 pt-8 border-t border-slate-200">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-4">
-            {t.facilitiesTitle}
-          </p>
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              {t.facilitiesTitle}
+            </p>
+            <button
+              type="button"
+              onClick={onOpenFacilities}
+              className="text-xs font-bold text-[#0f7b43] hover:text-[#0e1d5b] underline cursor-pointer"
+            >
+              {lang === 'hi' ? 'सभी सुविधाएं विस्तार से देखें →' : 'View All Facilities →'}
+            </button>
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
             {FACILITIES_LIST.map((fac) => {
               const Icon = FACILITY_ICONS[fac.icon] || HeartPulse;
               return (
-                <div
+                <button
                   key={fac.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col gap-2"
+                  type="button"
+                  onClick={onOpenFacilities}
+                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col text-left hover:border-emerald-300 hover:shadow-sm transition-all cursor-pointer group"
                 >
-                  <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-200 text-[#0f7b43] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                  {fac.image && (
+                    <img
+                      src={fac.image}
+                      alt={lang === 'hi' ? fac.titleHi : fac.titleEn}
+                      className="w-full h-24 object-cover group-hover:scale-103 transition-transform duration-300"
+                    />
+                  )}
+                  <div className="p-3.5 flex flex-col gap-1.5">
+                    <div className="flex items-center gap-2">
+                      <div className="h-8 w-8 rounded-lg bg-emerald-50 border border-emerald-200 text-[#0f7b43] flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h3 className="font-display text-xs sm:text-sm font-bold text-[#0e1d5b] leading-snug">
+                        {lang === 'hi' ? fac.titleHi : fac.titleEn}
+                      </h3>
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {lang === 'hi' ? fac.descHi : fac.descEn}
+                    </p>
                   </div>
-                  <h3 className="font-display text-sm font-bold text-[#0e1d5b]">
-                    {lang === 'hi' ? fac.titleHi : fac.titleEn}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {lang === 'hi' ? fac.descHi : fac.descEn}
-                  </p>
-                </div>
+                </button>
               );
             })}
           </div>

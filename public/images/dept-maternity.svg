@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg-dmt" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <filter id="sh-dmt" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0E1D5B" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-dmt)"/>
+  <!-- Left Panel: Antenatal Ultrasound Screen -->
+  <g filter="url(#sh-dmt)">
+    <rect x="28" y="30" width="236" height="300" rx="18" fill="#0E1D5B" stroke="#FDA4AF" stroke-width="2.5"/>
+    <rect x="44" y="46" width="204" height="196" rx="12" fill="#091440"/>
+    <path d="M146 62 L66 218 Q146 244 226 218 Z" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2"/>
+    <ellipse cx="146" cy="158" rx="44" ry="34" fill="#FDA4AF" fill-opacity="0.35" stroke="#FDA4AF" stroke-width="2.5"/>
+    <circle cx="146" cy="158" r="14" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M56 276 H104 L116 254 L130 294 L144 266 L154 276 H236" stroke="#FB7185" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="146" y="314" text-anchor="middle" fill="#FDA4AF" font-family="Inter, sans-serif" font-size="12" font-weight="800">GYNE &amp; OBS • USG</text>
+  </g>
+  <!-- Right Panel: Protective Heart & Mother-Baby Care Emblem -->
+  <g filter="url(#sh-dmt)">
+    <rect x="284" y="30" width="328" height="300" rx="18" fill="#FFFFFF" stroke="#FECDD3" stroke-width="2.5"/>
+    <path d="M448 282 C448 282, 336 216, 336 142 C336 106, 366 80, 402 80 C424 80, 440 92, 448 106 C456 92, 472 80, 494 80 C530 80, 560 106, 560 142 C560 216, 448 282, 448 282 Z" fill="#FFF1F2" stroke="#E11D48" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="424" cy="144" r="16" fill="#0E1D5B"/>
+    <path d="M398 206 C398 180, 450 176, 450 206 V226 H398 Z" fill="#0E1D5B"/>
+    <circle cx="476" cy="166" r="12" fill="#0F7B43"/>
+    <path d="M458 208 C458 188, 494 188, 494 208 V226 H458 Z" fill="#0F7B43"/>
+  </g>
+</svg>
