@@ -21,6 +21,7 @@ import {
   saveHospitalData,
   trySyncFromLocalDevFile,
 } from './utils/localFileStore';
+import { applyRouteSeo } from './utils/seo';
 
 function parsePathRoute() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -68,6 +69,10 @@ export default function App() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    applyRouteSeo(route);
+  }, [route]);
 
   useEffect(() => {
     function onPopState() {
