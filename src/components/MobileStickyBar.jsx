@@ -1,0 +1,41 @@
+import { PhoneCall, MessageCircle, CalendarPlus } from 'lucide-react';
+import { UI_TEXT } from '../data/translations';
+
+export default function MobileStickyBar({ lang, settings }) {
+  const t = UI_TEXT[lang];
+  const whatsappUrl = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
+    lang === 'hi'
+      ? 'नमस्ते हिल्टन हॉस्पिटल, मुझे इलाज / नंबर लगाने की जानकारी चाहिए।'
+      : 'Hello Healton Hospital, I would like to book an appointment.'
+  )}`;
+
+  return (
+    <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-slate-200 shadow-lg px-3 py-2 grid grid-cols-3 gap-2 no-print">
+      <a
+        href={`tel:${settings.phone1}`}
+        className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold"
+      >
+        <PhoneCall className="w-4 h-4" />
+        {t.stickyCall}
+      </a>
+
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0f7b43] text-white text-xs font-extrabold"
+      >
+        <MessageCircle className="w-4 h-4" />
+        {t.stickyWhatsapp}
+      </a>
+
+      <a
+        href="#book-opd"
+        className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0e1d5b] text-white text-xs font-extrabold"
+      >
+        <CalendarPlus className="w-4 h-4" />
+        {t.stickyBook}
+      </a>
+    </div>
+  );
+}

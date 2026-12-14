@@ -1,63 +1,110 @@
-import { useCallback, useEffect, useState } from 'react';
-import Header from './components/Header';
+import { useEffect, useState } from 'react';
+import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import SpecialtiesSection from './components/SpecialtiesSection';
-import DoctorSection from './components/DoctorSection';
-import AppointmentSection from './components/AppointmentSection';
-import ReceptionDrawer from './components/ReceptionDrawer';
-import Footer from './components/Footer';
-import { listAppointments } from './firebase/appointmentService';
+import SpecialtiesGrid from './components/SpecialtiesGrid';
+import DoctorsSection from './components/DoctorsSection';
+import BookingSection from './components/BookingSection';
+import LocationFooter from './components/LocationFooter';
+import MobileStickyBar from './components/MobileStickyBar';
+import AdminLogin from './components/admin/AdminLogin';
+import AdminDashboard from './components/admin/AdminDashboard';
+import {
+  generateTokenNumber,
+  loadHospitalDataSync,
+  saveHospitalData,
+  trySyncFromLocalDevFile,
+} from './utils/localFileStore';
 
 export default function App() {
-  const [selectedDepartment, setSelectedDepartment] = useState('');
-  const [receptionOpen, setReceptionOpen] = useState(false);
-  const [appointments, setAppointments] = useState([]);
-
-  const refreshAppointments = useCallback(async () => {
-    try {
-      const items = await listAppointments();
-      setAppointments(items);
-    } catch {
-      // Gracefully keep UI responsive if Firestore read rules require auth
-    }
-  }, []);
+  const [lang, setLang] = useState('hi');
+  const [data, setData] = useState(() => loadHospitalDataSync());
+  const [selectedDept, setSelectedDept] = useState('');
+  const [viewMode, setViewMode] = useState('public'); // 'public' | 'login' | 'admin'
 
   useEffect(() => {
-    refreshAppointments();
-  }, [refreshAppointments]);
+    let active = true;
+    trySyncFromLocalDevFile().then((diskData) => {
+      if (active && diskData) {
+        setData(diskData);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const pendingCount = appointments.filter((a) => a.status === 'pending').length;
+  function handleUpdateData(nextData) {
+    setData(nextData);
+    saveHospitalData(nextData);
+  }
+
+  function handleCreateAppointment(payload) {
+    const newRecord = {
+      id: `appt-${Date.now()}`,
+      token: generateTokenNumber(data.appointments),
+      ...payload,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    };
+    const nextData = {
+      ...data,
+      appointments: [newRecord, ...data.appointments],
+    };
+    handleUpdateData(nextData);
+    return newRecord;
+  }
+
+  if (viewMode === 'login') {
+    return (
+      <AdminLogin
+        expectedPin={data.settings.adminPin}
+        onSuccess={() => setViewMode('admin')}
+        onCancel={() => setViewMode('public')}
+      />
+    );
+  }
+
+  if (viewMode === 'admin') {
+    return (
+      <AdminDashboard
+        data={data}
+        onUpdateData={handleUpdateData}
+        onCreateAppointment={handleCreateAppointment}
+        onBackToSite={() => setViewMode('public')}
+        onLogout={() => setViewMode('login')}
+      />
+    );
+  }
+
+  const pendingCount = data.appointments.filter((a) => a.status === 'pending').length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-800">
-      <Header
-        onOpenReception={() => {
-          refreshAppointments();
-          setReceptionOpen(true);
-        }}
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+      <Navbar
+        lang={lang}
+        onToggleLang={() => setLang((prev) => (prev === 'hi' ? 'en' : 'hi'))}
+        settings={data.settings}
+        onOpenAdmin={() => setViewMode('login')}
         pendingCount={pendingCount}
       />
 
       <main className="flex-1">
-        <HeroSection />
-        <SpecialtiesSection
-          onSelectDepartmentForBooking={(deptName) => setSelectedDepartment(deptName)}
+        <HeroSection lang={lang} settings={data.settings} />
+        <SpecialtiesGrid
+          lang={lang}
+          onSelectDept={(deptTitle) => setSelectedDept(deptTitle)}
         />
-        <DoctorSection />
-        <AppointmentSection
-          preselectedDepartment={selectedDepartment}
-          onBooked={refreshAppointments}
+        <DoctorsSection lang={lang} doctors={data.doctors} settings={data.settings} />
+        <BookingSection
+          lang={lang}
+          settings={data.settings}
+          preselectedDept={selectedDept}
+          onCreateAppointment={handleCreateAppointment}
         />
       </main>
 
-      <Footer />
-
-      <ReceptionDrawer
-        open={receptionOpen}
-        onClose={() => setReceptionOpen(false)}
-        appointments={appointments}
-        onRefresh={refreshAppointments}
-      />
+      <LocationFooter lang={lang} settings={data.settings} />
+      <MobileStickyBar lang={lang} settings={data.settings} />
     </div>
   );
 }

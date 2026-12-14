@@ -1,145 +1,133 @@
 import {
   PhoneCall,
   CalendarCheck,
-  ShieldCheck,
-  Stethoscope,
-  FlaskConical,
-  HeartHandshake,
   MapPin,
+  MessageCircle,
+  Ambulance,
+  HeartPulse,
+  Microscope,
+  Pill,
+  HandHeart,
 } from 'lucide-react';
-import { HOSPITAL_INFO, LEAD_DOCTOR, TRUST_HIGHLIGHTS } from '../data/hospitalData';
+import { FACILITIES_LIST } from '../data/initialHospitalData';
+import { UI_TEXT } from '../data/translations';
 
-export default function HeroSection() {
+const FACILITY_ICONS = {
+  Ambulance,
+  HeartPulse,
+  Microscope,
+  Pill,
+  HandHeart,
+};
+
+export default function HeroSection({ lang, settings }) {
+  const t = UI_TEXT[lang];
+  const whatsappUrl = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
+    lang === 'hi'
+      ? 'नमस्ते हिल्टन हॉस्पिटल, मुझे इलाज / अपॉइंटमेंट के बारे में जानकारी चाहिए।'
+      : 'Hello Healton Hospital, I need information regarding an appointment.'
+  )}`;
+
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-emerald-50/30 border-b border-slate-200"
+      className="bg-gradient-to-b from-emerald-50/40 via-white to-slate-50 border-b border-slate-200"
     >
-      {/* Subtle light geometric accent */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-100/60 blur-3xl pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-32 -left-24 w-80 h-80 rounded-full bg-blue-100/50 blur-3xl pointer-events-none"
-      />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0f7b43] text-xs sm:text-sm font-semibold">
-              <MapPin className="w-4 h-4" />
-              <span>Jhanjharpur, Madhubani, Bihar</span>
-              <span className="text-emerald-300">•</span>
-              <span>24/7 Emergency &amp; Trauma Care</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Content */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0f7b43] text-xs sm:text-sm font-bold">
+              <MapPin className="w-4 h-4 shrink-0" />
+              <span>{t.heroBadge}</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0e1d5b] tracking-tight leading-[1.15]">
-              Trusted Orthopaedic, Trauma &amp; Multi-Speciality Care in{' '}
-              <span className="text-[#0f7b43]">Jhanjharpur</span>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0e1d5b] leading-[1.2]">
+              {t.heroTitle}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              Healton Hospital delivers comprehensive healthcare with a specialized focus on{' '}
-              <strong className="text-slate-800">
-                fracture management, bone &amp; joint care, ligament injuries, joint replacement,
-                and spine disorders
-              </strong>
-              — alongside General Medicine, Women’s &amp; Maternity Care, Child Healthcare, and
-              authorised diagnostics.
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+              {t.heroSubtitle}
             </p>
 
-            {/* Primary CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            {/* Big Village-Friendly Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="#book-appointment"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0e1d5b] hover:bg-[#162a7a] text-white font-semibold shadow-md shadow-blue-950/10 transition-all"
-              >
-                <CalendarCheck className="w-5 h-5 text-emerald-300" />
-                Book OPD / Lab Appointment
-              </a>
-              <a
-                href={`tel:${HOSPITAL_INFO.phone}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-[#0f7b43] border-2 border-[#0f7b43]/30 font-semibold transition-all"
+                href={`tel:${settings.phone1}`}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-sm transition-colors"
               >
                 <PhoneCall className="w-5 h-5" />
-                Emergency: {HOSPITAL_INFO.phone}
+                {t.callNow}: {settings.phone1}
               </a>
-            </div>
 
-            {/* Trust Highlights Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
-              {TRUST_HIGHLIGHTS.map((item) => (
-                <div
-                  key={item.label}
-                  className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-xs"
-                >
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    {item.label}
-                  </p>
-                  <p className="text-sm font-bold text-[#0e1d5b] mt-0.5">{item.value}</p>
-                </div>
-              ))}
+              <a
+                href="#book-opd"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0f7b43] hover:bg-[#0c6637] text-white font-bold text-sm sm:text-base shadow-sm transition-colors"
+              >
+                <CalendarCheck className="w-5 h-5" />
+                {t.bookToken}
+              </a>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-[#0f7b43] border-2 border-[#0f7b43]/40 font-bold text-sm sm:text-base transition-colors"
+              >
+                <MessageCircle className="w-5 h-5" />
+                {t.whatsappNow}
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Clinical Summary Card */}
-          <div className="lg:col-span-5">
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden">
-              <div className="bg-gradient-to-r from-[#0e1d5b] to-[#142c7e] px-6 py-5 text-white flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                    Clinical Leadership
-                  </p>
-                  <h2 className="font-display text-xl font-bold mt-0.5">{LEAD_DOCTOR.name}</h2>
-                  <p className="text-sm text-blue-100">{LEAD_DOCTOR.qualifications}</p>
-                </div>
-                <div className="h-12 w-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                  <Stethoscope className="w-6 h-6 text-emerald-300" />
+          {/* Right: Real Hospital Building Photo */}
+          <div className="lg:col-span-6">
+            <div className="bg-white rounded-3xl border border-slate-200 p-2.5 shadow-lg shadow-slate-200/70">
+              <div className="relative overflow-hidden rounded-2xl">
+                <img
+                  src="/images/hospital-front.jpg"
+                  alt="Healton Hospital Building Jhanjharpur"
+                  className="w-full h-64 sm:h-80 lg:h-96 object-cover"
+                />
+                <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-xs border border-red-200 text-red-700 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-sm">
+                  24×7 {lang === 'hi' ? 'आपातकालीन सेवा' : 'Emergency'}
                 </div>
               </div>
-
-              <div className="p-6 space-y-4">
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
-                  <FlaskConical className="w-5 h-5 text-[#0f7b43] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm font-bold text-slate-900">
-                      Dr Lal PathLabs Authorised Collection Centre
-                    </p>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Blood tests, Urine tests, Pathology, Digital X-Ray, ECG &amp; Home Sample
-                      Collection.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
-                  <ShieldCheck className="w-5 h-5 text-[#0e1d5b] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm font-bold text-slate-900">
-                      24/7 Orthopaedic &amp; Trauma Emergency
-                    </p>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Immediate fracture reduction, plaster/POP, accident &amp; sports injury care.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80">
-                  <HeartHandshake className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm font-bold text-slate-900">
-                      Patient-First Care &amp; Special Concession
-                    </p>
-                    <p className="text-xs text-slate-700 mt-0.5">
-                      {HOSPITAL_INFO.specialNote}
-                    </p>
-                  </div>
-                </div>
+              <div className="px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <span className="font-bold text-[#0e1d5b]">{t.buildingCaption}</span>
+                <span className="font-semibold text-[#0f7b43]">
+                  📞 {settings.phone1} | {settings.phone2}
+                </span>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* 5 Core Facilities Strip */}
+        <div className="mt-10 pt-8 border-t border-slate-200">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-4">
+            {t.facilitiesTitle}
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            {FACILITIES_LIST.map((fac) => {
+              const Icon = FACILITY_ICONS[fac.icon] || HeartPulse;
+              return (
+                <div
+                  key={fac.id}
+                  className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col gap-2"
+                >
+                  <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-200 text-[#0f7b43] flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-display text-sm font-bold text-[#0e1d5b]">
+                    {lang === 'hi' ? fac.titleHi : fac.titleEn}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {lang === 'hi' ? fac.descHi : fac.descEn}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
