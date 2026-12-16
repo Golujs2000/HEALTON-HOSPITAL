@@ -8,7 +8,7 @@ export default function LocationFooter({ lang, settings, onOpenAdmin }) {
   )}`;
 
   return (
-    <footer id="contact" className="bg-slate-50 border-t border-slate-200 pb-20 lg:pb-8 no-print">
+    <footer id="contact" className="bg-slate-50 border-t border-slate-200 pb-24 lg:pb-10 no-print">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-5 space-y-4">

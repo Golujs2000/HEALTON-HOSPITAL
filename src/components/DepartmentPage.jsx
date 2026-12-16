@@ -91,21 +91,21 @@ export default function DepartmentPage({
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => onBookDept(title)}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0f7b43] hover:bg-[#0c6637] text-white font-bold text-sm sm:text-base shadow-sm cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#0f7b43] hover:bg-[#0c6637] text-white font-bold text-sm sm:text-base shadow-sm cursor-pointer min-h-12"
                 >
-                  <CalendarCheck className="w-5 h-5" />
+                  <CalendarCheck className="w-5 h-5 shrink-0" />
                   {lang === 'hi' ? 'इस विभाग में नंबर लगाएं' : 'Book Appointment in This Department'}
                 </button>
 
                 <a
                   href={`tel:${settings.phone1}`}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-sm min-h-12"
                 >
-                  <PhoneCall className="w-5 h-5" />
+                  <PhoneCall className="w-5 h-5 shrink-0" />
                   {settings.phone1}
                 </a>
 
@@ -113,9 +113,9 @@ export default function DepartmentPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-[#0f7b43] border-2 border-[#0f7b43]/40 font-bold text-sm sm:text-base"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-[#0f7b43] border-2 border-[#0f7b43]/40 font-bold text-sm sm:text-base min-h-12"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <MessageCircle className="w-5 h-5 shrink-0" />
                   WhatsApp
                 </a>
               </div>
@@ -215,7 +215,7 @@ export default function DepartmentPage({
             <p className="text-sm font-extrabold text-[#0e1d5b]">
               {lang === 'hi' ? 'अन्य विभाग एवं इलाज देखें:' : 'Explore Other Departments:'}
             </p>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex overflow-x-auto no-scrollbar pb-2 sm:pb-0 sm:flex-wrap gap-2.5">
               {SPECIALTIES_LIST.map((other) => {
                 const isCurrent = other.id === dept.id;
                 return (
@@ -223,7 +223,7 @@ export default function DepartmentPage({
                     key={other.id}
                     type="button"
                     onClick={() => onSwitchDept(other.id)}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
+                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer shrink-0 ${
                       isCurrent
                         ? 'bg-[#0e1d5b] text-white border-[#0e1d5b]'
                         : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 border-slate-200'

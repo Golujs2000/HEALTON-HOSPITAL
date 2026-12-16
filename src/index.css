@@ -12,6 +12,7 @@
   body {
     background-color: #ffffff;
     color: #0f172a;
+    overflow-x: clip;
     font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
   }
 
@@ -22,6 +23,15 @@
   .font-display {
     font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', 'Inter', sans-serif;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media print {

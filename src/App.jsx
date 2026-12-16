@@ -10,6 +10,7 @@ import AppointmentPage from './components/AppointmentPage';
 import FacilitiesPage from './components/FacilitiesPage';
 import DoctorsPage from './components/DoctorsPage';
 import DoctorsSection from './components/DoctorsSection';
+import InteriorSection from './components/InteriorSection';
 import BookingSection from './components/BookingSection';
 import LocationFooter from './components/LocationFooter';
 import MobileStickyBar from './components/MobileStickyBar';
@@ -259,6 +260,7 @@ export default function App() {
               settings={data.settings}
               onOpenDoctorsPage={() => navigateTo('doctors')}
             />
+            <InteriorSection lang={lang} />
             <BookingSection
               lang={lang}
               settings={data.settings}

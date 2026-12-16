@@ -177,7 +177,7 @@ export default function AdminDashboard({
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Admin Top Header */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <header className="bg-white border-b border-slate-200 md:sticky md:top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
@@ -271,7 +271,7 @@ export default function AdminDashboard({
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Tabs */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex overflow-x-auto no-scrollbar gap-2 pb-1">
           {[
             { id: 'patients', label: `मरीज व पर्ची (${data.appointments.length})`, icon: Users },
             { id: 'doctors', label: `डॉक्टर (${data.doctors.length})`, icon: Stethoscope },
@@ -285,13 +285,13 @@ export default function AdminDashboard({
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer shrink-0 ${
                   active
                     ? 'bg-[#0e1d5b] text-white border-[#0e1d5b]'
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4 shrink-0" />
                 {item.label}
               </button>
             );
@@ -317,7 +317,7 @@ export default function AdminDashboard({
                   onChange={(e) => setWalkInName(e.target.value)}
                   placeholder="मरीज का नाम *"
                   required
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm"
                 />
                 <input
                   type="tel"
@@ -325,19 +325,19 @@ export default function AdminDashboard({
                   onChange={(e) => setWalkInPhone(e.target.value)}
                   placeholder="मोबाइल नंबर *"
                   required
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm"
                 />
                 <input
                   type="text"
                   value={walkInVillage}
                   onChange={(e) => setWalkInVillage(e.target.value)}
                   placeholder="गाँव / पता"
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm"
                 />
                 <select
                   value={walkInDept}
                   onChange={(e) => setWalkInDept(e.target.value)}
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm"
                 >
                   {SPECIALTIES_LIST.map((d) => (
                     <option key={d.id} value={d.titleHi}>
@@ -355,24 +355,24 @@ export default function AdminDashboard({
             </form>
 
             {/* Search & Filter */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="relative flex-1 min-w-60">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 sm:top-3" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="नाम, मोबाइल, गाँव या टोकन नंबर खोजें..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-base sm:text-sm"
                 />
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex overflow-x-auto no-scrollbar items-center gap-2 pb-1 sm:pb-0">
                 {['all', 'pending', 'confirmed', 'completed'].map((st) => (
                   <button
                     key={st}
                     type="button"
                     onClick={() => setStatusFilter(st)}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer ${
+                    className={`px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer shrink-0 ${
                       statusFilter === st
                         ? 'bg-[#0e1d5b] text-white border-[#0e1d5b]'
                         : 'bg-white text-slate-600 border-slate-200'
@@ -423,28 +423,28 @@ export default function AdminDashboard({
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="w-full sm:w-auto grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => updateApptStatus(item.id, 'confirmed')}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer"
                     >
-                      <CheckCircle className="w-3.5 h-3.5" />
+                      <CheckCircle className="w-3.5 h-3.5 shrink-0" />
                       पक्का करें
                     </button>
                     <button
                       type="button"
                       onClick={() => updateApptStatus(item.id, 'completed')}
-                      className="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#0f7b43] text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center justify-center px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#0f7b43] text-xs font-bold cursor-pointer"
                     >
                       दिखा लिया
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteAppt(item.id)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-red-50 text-red-600 text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg hover:bg-red-50 text-red-600 text-xs font-bold cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5 shrink-0" />
                       हटाएं
                     </button>
                   </div>
@@ -469,14 +469,14 @@ export default function AdminDashboard({
                   onChange={(e) => setDocNameHi(e.target.value)}
                   placeholder="डॉक्टर का नाम (हिंदी) *"
                   required
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm"
                 />
                 <input
                   type="text"
                   value={docNameEn}
                   onChange={(e) => setDocNameEn(e.target.value)}
                   placeholder="Doctor Name (English)"
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm"
                 />
                 <input
                   type="text"
@@ -484,14 +484,14 @@ export default function AdminDashboard({
                   onChange={(e) => setDocDegree(e.target.value)}
                   placeholder="डिग्री (जैसे M.B.B.S., M.D.) *"
                   required
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm"
                 />
                 <input
                   type="text"
                   value={docSpecHi}
                   onChange={(e) => setDocSpecHi(e.target.value)}
                   placeholder="विभाग (जैसे स्त्री रोग)"
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm"
                 />
                 <button
                   type="submit"

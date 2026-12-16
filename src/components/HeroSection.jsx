@@ -42,30 +42,30 @@ export default function HeroSection({ lang, settings, onOpenFacilities, onBookCl
               <span>{t.heroBadge}</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0e1d5b] leading-[1.2]">
+            <h1 className="font-display text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0e1d5b] leading-[1.25]">
               {t.heroTitle}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+            <p className="text-sm sm:text-lg text-slate-700 leading-relaxed">
               {t.heroSubtitle}
             </p>
 
             {/* Big Village-Friendly Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <a
                 href={`tel:${settings.phone1}`}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-sm transition-colors min-h-12"
               >
-                <PhoneCall className="w-5 h-5" />
+                <PhoneCall className="w-5 h-5 shrink-0" />
                 {t.callNow}: {settings.phone1}
               </a>
 
               <button
                 type="button"
                 onClick={onBookClick}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0f7b43] hover:bg-[#0c6637] text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#0f7b43] hover:bg-[#0c6637] text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer min-h-12"
               >
-                <CalendarCheck className="w-5 h-5" />
+                <CalendarCheck className="w-5 h-5 shrink-0" />
                 {t.bookToken}
               </button>
 
@@ -73,12 +73,16 @@ export default function HeroSection({ lang, settings, onOpenFacilities, onBookCl
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-[#0f7b43] border-2 border-[#0f7b43]/40 font-bold text-sm sm:text-base transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-[#0f7b43] border-2 border-[#0f7b43]/40 font-bold text-sm sm:text-base transition-colors min-h-12"
               >
-                <MessageCircle className="w-5 h-5" />
+                <MessageCircle className="w-5 h-5 shrink-0" />
                 {t.whatsappNow}
               </a>
             </div>
+
+            <p className="text-xs sm:text-sm font-bold text-[#0f7b43] pt-1">
+              {t.heroTrustLine}
+            </p>
           </div>
 
           {/* Right: Real Hospital Building Photo */}
@@ -118,7 +122,7 @@ export default function HeroSection({ lang, settings, onOpenFacilities, onBookCl
               {lang === 'hi' ? 'सभी सुविधाएं विस्तार से देखें →' : 'View All Facilities →'}
             </button>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
             {FACILITIES_LIST.map((fac) => {
               const Icon = FACILITY_ICONS[fac.icon] || HeartPulse;
               return (
@@ -126,13 +130,13 @@ export default function HeroSection({ lang, settings, onOpenFacilities, onBookCl
                   key={fac.id}
                   type="button"
                   onClick={onOpenFacilities}
-                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col text-left hover:border-emerald-300 hover:shadow-sm transition-all cursor-pointer group"
+                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col text-left hover:border-emerald-300 hover:shadow-sm transition-all cursor-pointer group min-[400px]:last:col-span-2 md:last:col-span-1"
                 >
                   {fac.image && (
                     <img
                       src={fac.image}
                       alt={lang === 'hi' ? fac.titleHi : fac.titleEn}
-                      className="w-full h-24 object-cover group-hover:scale-103 transition-transform duration-300"
+                      className="w-full aspect-[16/10] object-cover group-hover:scale-103 transition-transform duration-300"
                     />
                   )}
                   <div className="p-3.5 flex flex-col gap-1.5">

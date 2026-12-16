@@ -67,7 +67,7 @@ export const FACILITIES_LIST = [
   {
     id: 'emergency',
     icon: 'Ambulance',
-    image: '/images/facility-emergency.svg',
+    image: '/images/facility-emergency.jpg',
     titleHi: '24×7 आपातकालीन सेवा',
     titleEn: '24×7 Emergency Service',
     descHi: 'दिन-रात एक्सीडेंट व इमरजेंसी इलाज',
@@ -80,7 +80,7 @@ export const FACILITIES_LIST = [
   {
     id: 'ot',
     icon: 'HeartPulse',
-    image: '/images/facility-ot.svg',
+    image: '/images/facility-ot.jpg',
     titleHi: 'सुपर स्पेशियलिटी ऑपरेशन थिएटर',
     titleEn: 'Super-Speciality OT',
     descHi: 'आधुनिक मशीनों से सुरक्षित ऑपरेशन',
@@ -93,7 +93,7 @@ export const FACILITIES_LIST = [
   {
     id: 'diagnostics',
     icon: 'Microscope',
-    image: '/images/facility-diagnostics.svg',
+    image: '/images/facility-diagnostics.jpg',
     titleHi: 'एडवांस जाँच सुविधाएं',
     titleEn: 'Advanced Diagnostics',
     descHi: 'X-Ray, USG, ECG व पैथोलॉजी एक जगह',
@@ -106,7 +106,7 @@ export const FACILITIES_LIST = [
   {
     id: 'pharmacy',
     icon: 'Pill',
-    image: '/images/facility-pharmacy.svg',
+    image: '/images/facility-pharmacy.jpg',
     titleHi: 'इन-हाउस फार्मेसी (दवाखाना)',
     titleEn: 'In-House Pharmacy',
     descHi: 'अस्पताल में ही सभी असली दवाइयाँ',
@@ -119,7 +119,7 @@ export const FACILITIES_LIST = [
   {
     id: 'welfare',
     icon: 'HandHeart',
-    image: '/images/facility-welfare.svg',
+    image: '/images/facility-welfare.jpg',
     titleHi: 'गरीब मरीजों के लिए विशेष छूट',
     titleEn: 'Special Patient Concession',
     descHi: 'जरूरतमंद परिवारों के लिए कम खर्च में इलाज',
@@ -135,7 +135,7 @@ export const SPECIALTIES_LIST = [
   {
     id: 'ortho',
     icon: 'Bone',
-    image: '/images/dept-ortho.svg',
+    image: '/images/dept-ortho.jpg',
     titleHi: 'हड्डी व जोड़ रोग (ऑर्थोपेडिक)',
     titleEn: 'Orthopaedic (Bone & Joint)',
     overviewHi:
@@ -212,7 +212,7 @@ export const SPECIALTIES_LIST = [
   {
     id: 'trauma',
     icon: 'Activity',
-    image: '/images/dept-trauma.svg',
+    image: '/images/dept-trauma.jpg',
     titleHi: 'दुर्घटना एवं खेल चोट (ट्रॉमा)',
     titleEn: 'Trauma & Sports Injury',
     overviewHi:
@@ -289,7 +289,7 @@ export const SPECIALTIES_LIST = [
   {
     id: 'spine',
     icon: 'Layers',
-    image: '/images/dept-spine.svg',
+    image: '/images/dept-spine.jpg',
     titleHi: 'रीढ़ की हड्डी एवं कमर दर्द (स्पाइन)',
     titleEn: 'Spine & Back Pain Care',
     overviewHi:
@@ -366,7 +366,7 @@ export const SPECIALTIES_LIST = [
   {
     id: 'diagnostics',
     icon: 'ScanLine',
-    image: '/images/facility-diagnostics.svg',
+    image: '/images/facility-diagnostics.jpg',
     titleHi: 'जाँच सुविधाएं (डायग्नोस्टिक्स)',
     titleEn: 'Diagnostic & Lab Services',
     overviewHi:
@@ -443,7 +443,7 @@ export const SPECIALTIES_LIST = [
   {
     id: 'medicine',
     icon: 'Stethoscope',
-    image: '/images/dept-medicine.svg',
+    image: '/images/dept-medicine.jpg',
     titleHi: 'जनरल मेडिसिन (सामान्य रोग)',
     titleEn: 'General Medicine OPD',
     overviewHi:
@@ -514,7 +514,7 @@ export const SPECIALTIES_LIST = [
   {
     id: 'maternity',
     icon: 'HeartHandshake',
-    image: '/images/dept-maternity.svg',
+    image: '/images/dept-maternity.jpg',
     titleHi: 'स्त्री एवं प्रसूति रोग (Gyne & Obs)',
     titleEn: 'Gynaecology & Obstetrics (Gyne & Obs)',
     overviewHi:
@@ -591,7 +591,7 @@ export const SPECIALTIES_LIST = [
   {
     id: 'child',
     icon: 'Baby',
-    image: '/images/dept-child.svg',
+    image: '/images/dept-child.jpg',
     titleHi: 'बाल रोग एवं नवजात शिशु (पीडियाट्रिक्स)',
     titleEn: 'Child Care & Paediatrics',
     overviewHi:
@@ -662,7 +662,7 @@ export const SPECIALTIES_LIST = [
   {
     id: 'urology',
     icon: 'Droplets',
-    image: '/images/dept-urology.svg',
+    image: '/images/dept-urology.jpg',
     titleHi: 'मूत्र रोग (यूरोलॉजी)',
     titleEn: 'Urology & Urinary Care',
     overviewHi:

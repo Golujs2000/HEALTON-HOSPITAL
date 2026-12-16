@@ -61,7 +61,7 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
                       <img
                         src={dept.image}
                         alt={deptTitle}
-                        className="w-full h-44 object-cover group-hover:scale-103 transition-transform duration-300"
+                        className="w-full aspect-[16/10] object-cover group-hover:scale-103 transition-transform duration-300"
                       />
                     </button>
                   )}
@@ -90,11 +90,11 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
                   </div>
                 </div>
 
-                <div className="p-6 pt-5 grid grid-cols-2 gap-2.5">
+                <div className="p-5 sm:p-6 pt-5 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => onOpenDeptPage(dept.id)}
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#0e1d5b] hover:bg-[#162a7a] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-11 py-2.5 px-3 rounded-xl bg-[#0e1d5b] hover:bg-[#162a7a] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                   >
                     {lang === 'hi' ? 'विस्तार से देखें' : 'View Details'}
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -103,7 +103,7 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
                   <button
                     type="button"
                     onClick={() => onSelectDept(deptTitle)}
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white hover:bg-[#0f7b43] text-[#0f7b43] hover:text-white border border-emerald-300 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-11 py-2.5 px-3 rounded-xl bg-white hover:bg-[#0f7b43] text-[#0f7b43] hover:text-white border border-emerald-300 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                   >
                     {lang === 'hi' ? 'नंबर लगाएं' : 'Book OPD'}
                   </button>

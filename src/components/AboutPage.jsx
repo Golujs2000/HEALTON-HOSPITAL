@@ -8,6 +8,7 @@ import {
   CalendarCheck,
 } from 'lucide-react';
 import { FACILITIES_LIST } from '../data/initialHospitalData';
+import InteriorSection from './InteriorSection';
 
 export default function AboutPage({ lang, settings, doctors, onBackHome, onBook }) {
   const leadDoc = doctors[0];
@@ -146,6 +147,8 @@ export default function AboutPage({ lang, settings, doctors, onBackHome, onBook 
           </div>
         </div>
       </section>
+
+      <InteriorSection lang={lang} />
     </div>
   );
 }

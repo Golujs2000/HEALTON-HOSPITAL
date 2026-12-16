@@ -65,7 +65,7 @@ export default function FacilitiesPage({ lang, settings, onBackHome, onBook }) {
                     <img
                       src={fac.image}
                       alt={lang === 'hi' ? fac.titleHi : fac.titleEn}
-                      className="w-full h-52 object-cover"
+                      className="w-full aspect-[16/10] object-cover"
                     />
                   )}
                   <div className="p-6 sm:p-8 space-y-4">

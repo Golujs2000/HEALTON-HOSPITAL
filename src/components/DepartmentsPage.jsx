@@ -87,7 +87,7 @@ export default function DepartmentsPage({
                   ? 'बीमारी या विभाग खोजें (जैसे: हड्डी, एक्स-रे, बुखार)...'
                   : 'Search department or treatment...'
               }
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f7b43]/30 focus:border-[#0f7b43]"
+              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0f7b43]/30 focus:border-[#0f7b43]"
             />
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function DepartmentsPage({
                       <img
                         src={dept.image}
                         alt={title}
-                        className="w-full h-52 object-cover group-hover:scale-103 transition-transform duration-300"
+                        className="w-full aspect-[16/10] object-cover group-hover:scale-103 transition-transform duration-300"
                       />
                     </button>
                   )}

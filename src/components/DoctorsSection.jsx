@@ -29,22 +29,22 @@ export default function DoctorsSection({ lang, doctors, settings, onOpenDoctorsP
                 className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col justify-between gap-5"
               >
                 <div>
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex items-center gap-3.5">
-                      <div className="h-14 w-14 rounded-2xl bg-[#0e1d5b] text-emerald-300 flex items-center justify-center shrink-0">
-                        <Stethoscope className="w-7 h-7" />
+                  <div className="flex flex-col min-[420px]:flex-row flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-[#0e1d5b] text-emerald-300 flex items-center justify-center shrink-0">
+                        <Stethoscope className="w-6 h-6 sm:w-7 sm:h-7" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <button
                           type="button"
                           onClick={onOpenDoctorsPage}
                           className="text-left group cursor-pointer"
                         >
-                          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e1d5b] group-hover:text-[#0f7b43] group-hover:underline">
+                          <h3 className="font-display text-lg sm:text-2xl font-extrabold text-[#0e1d5b] group-hover:text-[#0f7b43] group-hover:underline">
                             {name}
                           </h3>
                         </button>
-                        <p className="text-sm font-bold text-[#0f7b43]">{doc.degree}</p>
+                        <p className="text-xs sm:text-sm font-bold text-[#0f7b43]">{doc.degree}</p>
                         <p className="text-xs sm:text-sm text-slate-600">{specialty}</p>
                       </div>
                     </div>
