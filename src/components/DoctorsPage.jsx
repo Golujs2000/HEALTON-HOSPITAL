@@ -53,6 +53,8 @@ export default function DoctorsPage({
             const specialty = lang === 'hi' ? doc.specialtyHi : doc.specialtyEn;
             const timing = lang === 'hi' ? doc.timingHi : doc.timingEn;
             const points = lang === 'hi' ? doc.pointsHi : doc.pointsEn;
+            const docImage =
+              doc.image || (doc.id === 'doc-pawan' ? '/images/dr. pawan kumar.jpeg' : null);
 
             return (
               <div
@@ -62,9 +64,17 @@ export default function DoctorsPage({
                 {/* Left Identity Card */}
                 <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="h-16 w-16 rounded-2xl bg-[#0e1d5b] text-emerald-300 flex items-center justify-center shrink-0">
-                      <Stethoscope className="w-8 h-8" />
-                    </div>
+                    {docImage ? (
+                      <img
+                        src={docImage}
+                        alt={name}
+                        className="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl object-cover object-top border-2 border-emerald-200 shadow-sm shrink-0 bg-slate-50"
+                      />
+                    ) : (
+                      <div className="h-16 w-16 rounded-2xl bg-[#0e1d5b] text-emerald-300 flex items-center justify-center shrink-0">
+                        <Stethoscope className="w-8 h-8" />
+                      </div>
+                    )}
                     <span
                       className={`text-xs font-bold px-3 py-1 rounded-full border ${
                         doc.available

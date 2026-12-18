@@ -24,6 +24,7 @@ export const INITIAL_HOSPITAL_DATA = {
   doctors: [
     {
       id: 'doc-pawan',
+      image: '/images/dr. pawan kumar.jpeg',
       nameHi: 'डॉ. पवन कुमार',
       nameEn: 'Dr. Pawan Kumar',
       degree: 'M.B.B.S., M.S. (Orthopaedics)',

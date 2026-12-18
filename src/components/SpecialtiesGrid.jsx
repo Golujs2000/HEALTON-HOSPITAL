@@ -112,6 +112,58 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
             );
           })}
         </div>
+
+        {/* Dr Lal PathLabs Authorised Collection Centre Spotlight */}
+        <div className="mt-10 bg-amber-50/70 rounded-3xl border border-amber-200 p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-extrabold">
+              {lang === 'hi'
+                ? 'डॉ. लाल पैथलैब्स (Dr Lal PathLabs) अधिकृत केंद्र'
+                : 'Dr Lal PathLabs Authorised Collection Centre'}
+            </span>
+            <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e1d5b]">
+              {lang === 'hi'
+                ? 'हिल्टन हॉस्पिटल में डॉ. लाल पैथलैब्स की विश्वसनीय जाँच उपलब्ध'
+                : 'Trusted Dr Lal PathLabs Blood & Pathology Testing Available'}
+            </h3>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              {lang === 'hi'
+                ? 'खून की जाँच, पेशाब जाँच, शुगर, थायराइड, लीवर, किडनी और सभी पैथोलॉजी जाँच अब अस्पताल में ही उपलब्ध हैं। घर बैठे सैंपल कलेक्शन (Home Collection) की सुविधा भी है।'
+                : 'Accurate blood tests, urine tests, thyroid, diabetes, liver & kidney profiles available right inside Healton Hospital, with convenient Home Sample Collection.'}
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => onOpenDeptPage('diagnostics')}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0e1d5b] hover:bg-[#162a7a] text-white text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                {lang === 'hi' ? 'सभी जाँच देखें' : 'View All Lab Tests'}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectDept(
+                    lang === 'hi'
+                      ? 'जाँच सुविधाएं (डायग्नोस्टिक्स)'
+                      : 'Diagnostic & Lab Services'
+                  )
+                }
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0f7b43] hover:bg-[#0c6637] text-white text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                {lang === 'hi' ? 'लैब / होम कलेक्शन बुक करें' : 'Book Lab / Home Collection'}
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <img
+              src="/images/WhatsApp Image 2026-12-16 at 8.41.38 PM.jpeg"
+              alt="Dr Lal PathLabs Authorised Collection Centre at Healton Hospital"
+              className="w-full aspect-[16/10] object-cover rounded-2xl border border-amber-200 shadow-sm"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

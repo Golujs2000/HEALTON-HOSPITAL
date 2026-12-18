@@ -150,6 +150,34 @@ export default function FacilitiesPage({ lang, settings, onBackHome, onBook }) {
               />
             </div>
           </div>
+
+          {/* Dr Lal PathLabs Authorised Collection Centre Highlight */}
+          <div className="bg-amber-50/70 rounded-3xl border border-amber-200 p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-extrabold">
+                {lang === 'hi'
+                  ? 'डॉ. लाल पैथलैब्स (Dr Lal PathLabs) अधिकृत केंद्र'
+                  : 'Dr Lal PathLabs Authorised Collection Centre'}
+              </span>
+              <h3 className="font-display text-2xl font-extrabold text-[#0e1d5b]">
+                {lang === 'hi'
+                  ? 'अस्पताल परिसर में डॉ. लाल पैथलैब्स सैंपल कलेक्शन उपलब्ध'
+                  : 'Dr Lal PathLabs Sample Collection Available On-Campus'}
+              </h3>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                {lang === 'hi'
+                  ? 'खून व पेशाब की सभी पैथोलॉजी जाँच, कंप्यूटराइज्ड रिपोर्ट और घर बैठे सैंपल कलेक्शन की सुविधा उपलब्ध है।'
+                  : 'Full blood and urine pathology investigations with computerized reports and home sample collection.'}
+              </p>
+            </div>
+            <div className="lg:col-span-5">
+              <img
+                src="/images/WhatsApp Image 2026-12-16 at 8.41.38 PM.jpeg"
+                alt="Dr Lal PathLabs at Healton Hospital"
+                className="w-full aspect-[16/10] object-cover rounded-2xl border border-amber-200 shadow-sm"
+              />
+            </div>
+          </div>
         </div>
       </section>
     </div>

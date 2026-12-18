@@ -186,6 +186,36 @@ export default function DepartmentPage({
             ))}
           </div>
 
+          {/* Dr Lal PathLabs Real Photo Banner on Diagnostics Page */}
+          {dept.id === 'diagnostics' && (
+            <div className="bg-amber-50/70 rounded-3xl border border-amber-200 p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7 space-y-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-extrabold">
+                  {lang === 'hi'
+                    ? 'डॉ. लाल पैथलैब्स (Dr Lal PathLabs) अधिकृत कलेक्शन सेंटर'
+                    : 'Dr Lal PathLabs Authorised Collection Centre'}
+                </span>
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#0e1d5b]">
+                  {lang === 'hi'
+                    ? 'डॉ. लाल पैथलैब्स की सभी जाँच एवं होम सैंपल कलेक्शन उपलब्ध'
+                    : 'Dr Lal PathLabs Pathology & Home Sample Collection Available'}
+                </h3>
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  {lang === 'hi'
+                    ? 'हमारे अस्पताल में डॉ. लाल पैथलैब्स के माध्यम से खून, पेशाब, थायराइड, शुगर, लीवर व किडनी की कंप्यूटराइज्ड रिपोर्ट समय पर मिलती है।'
+                    : 'Reliable computerized reports for blood, urine, thyroid, diabetes, liver & kidney tests via Dr Lal PathLabs right at Healton Hospital.'}
+                </p>
+              </div>
+              <div className="lg:col-span-5">
+                <img
+                  src="/images/WhatsApp Image 2026-12-16 at 8.41.38 PM.jpeg"
+                  alt="Dr Lal PathLabs at Healton Hospital"
+                  className="w-full aspect-[16/10] object-cover rounded-2xl border border-amber-200 shadow-sm"
+                />
+              </div>
+            </div>
+          )}
+
           {/* 4-Step Care Process */}
           {Array.isArray(careProcess) && careProcess.length > 0 && (
             <div className="bg-emerald-50/60 rounded-3xl border border-emerald-200 p-6 sm:p-8 space-y-4">

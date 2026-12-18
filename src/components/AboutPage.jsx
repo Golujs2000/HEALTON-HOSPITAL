@@ -105,13 +105,22 @@ export default function AboutPage({ lang, settings, doctors, onBackHome, onBook 
                 <Award className="w-4 h-4" />
                 {lang === 'hi' ? 'चिकित्सा नेतृत्व' : 'Clinical Leadership'}
               </div>
-              <h2 className="font-display text-2xl font-extrabold text-[#0e1d5b]">
-                {lang === 'hi' ? leadDoc.nameHi : leadDoc.nameEn}
-              </h2>
-              <p className="text-sm font-bold text-[#0f7b43]">{leadDoc.degree}</p>
-              <p className="text-sm text-slate-600">
-                {lang === 'hi' ? leadDoc.specialtyHi : leadDoc.specialtyEn}
-              </p>
+              <div className="flex items-center gap-4">
+                <img
+                  src={leadDoc.image || '/images/dr. pawan kumar.jpeg'}
+                  alt={lang === 'hi' ? leadDoc.nameHi : leadDoc.nameEn}
+                  className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl object-cover object-top border-2 border-emerald-200 shadow-xs shrink-0 bg-white"
+                />
+                <div>
+                  <h2 className="font-display text-2xl font-extrabold text-[#0e1d5b]">
+                    {lang === 'hi' ? leadDoc.nameHi : leadDoc.nameEn}
+                  </h2>
+                  <p className="text-sm font-bold text-[#0f7b43]">{leadDoc.degree}</p>
+                  <p className="text-sm text-slate-600">
+                    {lang === 'hi' ? leadDoc.specialtyHi : leadDoc.specialtyEn}
+                  </p>
+                </div>
+              </div>
               <ul className="space-y-2 pt-2">
                 {(lang === 'hi' ? leadDoc.pointsHi : leadDoc.pointsEn).map((pt) => (
                   <li key={pt} className="flex items-start gap-2 text-sm text-slate-700">

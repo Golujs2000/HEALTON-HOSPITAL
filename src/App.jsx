@@ -25,39 +25,49 @@ import {
 import { applyRouteSeo } from './utils/seo';
 
 function parsePathRoute() {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  if (path === '/admin') return { page: 'login', deptId: null };
-  if (path === '/about') return { page: 'about', deptId: null };
+  const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isEn = rawPath === '/en' || rawPath.startsWith('/en/');
+  const path = isEn ? rawPath.replace(/^\/en/, '') || '/' : rawPath;
+  const urlLang = isEn ? 'en' : 'hi';
+
+  if (path === '/admin') return { page: 'login', deptId: null, lang: urlLang };
+  if (path === '/about') return { page: 'about', deptId: null, lang: urlLang };
   if (path === '/department-treatment' || path === '/departments') {
-    return { page: 'departments', deptId: null };
+    return { page: 'departments', deptId: null, lang: urlLang };
   }
-  if (path === '/facilities') return { page: 'facilities', deptId: null };
-  if (path === '/doctors') return { page: 'doctors', deptId: null };
-  if (path === '/contact') return { page: 'contact', deptId: null };
-  if (path === '/appointment') return { page: 'appointment', deptId: null };
+  if (path === '/facilities') return { page: 'facilities', deptId: null, lang: urlLang };
+  if (path === '/doctors') return { page: 'doctors', deptId: null, lang: urlLang };
+  if (path === '/contact') return { page: 'contact', deptId: null, lang: urlLang };
+  if (path === '/appointment') return { page: 'appointment', deptId: null, lang: urlLang };
   if (path.startsWith('/department/')) {
-    return { page: 'dept', deptId: path.replace('/department/', '') };
+    return { page: 'dept', deptId: path.replace('/department/', ''), lang: urlLang };
   }
-  return { page: 'home', deptId: null };
+  return { page: 'home', deptId: null, lang: urlLang };
 }
 
-function getPathForPage(page, deptId = null) {
-  if (page === 'about') return '/about';
-  if (page === 'departments') return '/department-treatment';
-  if (page === 'facilities') return '/facilities';
-  if (page === 'doctors') return '/doctors';
-  if (page === 'contact') return '/contact';
-  if (page === 'appointment') return '/appointment';
-  if (page === 'dept' && deptId) return `/department/${deptId}`;
-  if (page === 'login' || page === 'admin') return '/admin';
-  return '/';
+function getPathForPage(page, deptId = null, lang = 'hi') {
+  let basePath = '/';
+  if (page === 'about') basePath = '/about';
+  else if (page === 'departments') basePath = '/department-treatment';
+  else if (page === 'facilities') basePath = '/facilities';
+  else if (page === 'doctors') basePath = '/doctors';
+  else if (page === 'contact') basePath = '/contact';
+  else if (page === 'appointment') basePath = '/appointment';
+  else if (page === 'dept' && deptId) basePath = `/department/${deptId}`;
+  else if (page === 'login' || page === 'admin') return '/admin';
+
+  if (lang === 'en') {
+    return basePath === '/' ? '/en' : `/en${basePath}`;
+  }
+  return basePath;
 }
 
 export default function App() {
-  const [lang, setLang] = useState('hi');
+  const initialRoute = parsePathRoute();
+  const [lang, setLang] = useState(initialRoute.lang);
   const [data, setData] = useState(() => loadHospitalDataSync());
   const [selectedDept, setSelectedDept] = useState('');
-  const [route, setRoute] = useState(() => parsePathRoute());
+  const [route, setRoute] = useState({ page: initialRoute.page, deptId: initialRoute.deptId });
 
   useEffect(() => {
     let active = true;
@@ -72,15 +82,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    applyRouteSeo(route);
-  }, [route]);
+    applyRouteSeo(route, lang);
+  }, [route, lang]);
 
   useEffect(() => {
     function onPopState() {
       const next = parsePathRoute();
+      setLang(next.lang);
       setRoute((prev) => {
         if (prev.page === 'admin' && next.page === 'login') return prev;
-        return next;
+        return { page: next.page, deptId: next.deptId };
       });
     }
     window.addEventListener('popstate', onPopState);
@@ -108,13 +119,22 @@ export default function App() {
     return newRecord;
   }
 
-  function navigateTo(page, deptId = null) {
+  function navigateTo(page, deptId = null, targetLang = lang) {
     setRoute({ page, deptId });
-    const targetPath = getPathForPage(page, deptId);
+    const targetPath = getPathForPage(page, deptId, targetLang);
     if (window.location.pathname !== targetPath || window.location.hash) {
       window.history.pushState({}, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleToggleLang() {
+    const nextLang = lang === 'hi' ? 'en' : 'hi';
+    setLang(nextLang);
+    const targetPath = getPathForPage(route.page, route.deptId, nextLang);
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
   }
 
   function handleBookClick() {
@@ -147,7 +167,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <Navbar
         lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === 'hi' ? 'en' : 'hi'))}
+        onToggleLang={handleToggleLang}
         settings={data.settings}
         currentPage={route.page}
         onNavigate={(p) => navigateTo(p)}
