@@ -3,220 +3,220 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <!-- Home -->
   <url>
-    <loc>https://healton-hospital.web.app/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-hospital.web.app/"/>
+    <loc>https://healtonhospital.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healtonhospital.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://healton-hospital.web.app/"/>
+    <loc>https://healtonhospital.com/hi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://healtonhospital.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- About -->
   <url>
-    <loc>https://healton-hospital.web.app/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/about"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/about"/>
+    <loc>https://healtonhospital.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/about"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/about"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/about"/>
+    <loc>https://healtonhospital.com/hi/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/about"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Department/Treatment Directory -->
   <url>
-    <loc>https://healton-hospital.web.app/department-treatment</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department-treatment"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department-treatment"/>
+    <loc>https://healtonhospital.com/department-treatment</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department-treatment"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department-treatment"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/department-treatment</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department-treatment"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department-treatment"/>
+    <loc>https://healtonhospital.com/hi/department-treatment</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department-treatment"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department-treatment"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- Individual Departments -->
   <url>
-    <loc>https://healton-hospital.web.app/department/ortho</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/ortho"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/ortho"/>
+    <loc>https://healtonhospital.com/department/ortho</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/ortho"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/ortho"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/department/ortho</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/ortho"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/ortho"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://healton-hospital.web.app/department/trauma</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/trauma"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/trauma"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://healton-hospital.web.app/hi/department/trauma</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/trauma"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/trauma"/>
+    <loc>https://healtonhospital.com/hi/department/ortho</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/ortho"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/ortho"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://healton-hospital.web.app/department/spine</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/spine"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/spine"/>
+    <loc>https://healtonhospital.com/department/trauma</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/trauma"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/trauma"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/department/spine</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/spine"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/spine"/>
+    <loc>https://healtonhospital.com/hi/department/trauma</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/trauma"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/trauma"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://healton-hospital.web.app/department/diagnostics</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/diagnostics"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/diagnostics"/>
+    <loc>https://healtonhospital.com/department/spine</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/spine"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/spine"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://healtonhospital.com/hi/department/spine</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/spine"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/spine"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://healtonhospital.com/department/diagnostics</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/diagnostics"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/diagnostics"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/department/diagnostics</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/diagnostics"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/diagnostics"/>
+    <loc>https://healtonhospital.com/hi/department/diagnostics</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/diagnostics"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/diagnostics"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://healton-hospital.web.app/department/medicine</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/medicine"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/medicine"/>
+    <loc>https://healtonhospital.com/department/medicine</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/medicine"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/medicine"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/department/medicine</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/medicine"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/medicine"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://healton-hospital.web.app/department/maternity</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/maternity"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/maternity"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://healton-hospital.web.app/hi/department/maternity</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/maternity"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/maternity"/>
+    <loc>https://healtonhospital.com/hi/department/medicine</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/medicine"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/medicine"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://healton-hospital.web.app/department/child</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/child"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/child"/>
+    <loc>https://healtonhospital.com/department/maternity</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/maternity"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/maternity"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/department/child</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/department/child"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/department/child"/>
+    <loc>https://healtonhospital.com/hi/department/maternity</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/maternity"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/maternity"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://healtonhospital.com/department/child</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/child"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/child"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://healtonhospital.com/hi/department/child</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/department/child"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/department/child"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Doctors -->
   <url>
-    <loc>https://healton-hospital.web.app/doctors</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/doctors"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/doctors"/>
+    <loc>https://healtonhospital.com/doctors</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/doctors"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/doctors"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/doctors</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/doctors"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/doctors"/>
+    <loc>https://healtonhospital.com/hi/doctors</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/doctors"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/doctors"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- Facilities -->
   <url>
-    <loc>https://healton-hospital.web.app/facilities</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/facilities"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/facilities"/>
+    <loc>https://healtonhospital.com/facilities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/facilities"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/facilities"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/facilities</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/facilities"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/facilities"/>
+    <loc>https://healtonhospital.com/hi/facilities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/facilities"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/facilities"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Appointment -->
   <url>
-    <loc>https://healton-hospital.web.app/appointment</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/appointment"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/appointment"/>
+    <loc>https://healtonhospital.com/appointment</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/appointment"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/appointment"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/appointment</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/appointment"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/appointment"/>
+    <loc>https://healtonhospital.com/hi/appointment</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/appointment"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/appointment"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- Contact -->
   <url>
-    <loc>https://healton-hospital.web.app/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/contact"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/contact"/>
+    <loc>https://healtonhospital.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/contact"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://healton-hospital.web.app/hi/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://healton-hospital.web.app/contact"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://healton-hospital.web.app/hi/contact"/>
+    <loc>https://healtonhospital.com/hi/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://healtonhospital.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://healtonhospital.com/hi/contact"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

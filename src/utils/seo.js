@@ -1,4 +1,4 @@
-const BASE_URL = 'https://healton-hospital.web.app';
+const BASE_URL = 'https://healtonhospital.com';
 
 const ROUTE_SEO = {
   home: {
