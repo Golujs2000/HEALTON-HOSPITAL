@@ -63,37 +63,42 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
         </div>
 
         {/* Medanta-Style Split Tabbed Directory */}
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs grid lg:grid-cols-12">
-          {/* Left Department List (Horizontal Scroll on Mobile, Vertical Sidebar on Desktop) */}
-          <div className="lg:col-span-4 bg-white border-b lg:border-b-0 lg:border-r border-slate-200">
-            <div className="hidden lg:block px-5 py-3.5 bg-[#f4f6f9] border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Department List (Compact Grid on Mobile, Vertical Sidebar on Desktop) */}
+          <div className="min-w-0 lg:col-span-4 bg-white border-b lg:border-b-0 lg:border-r border-slate-200">
+            <div className="px-4 lg:px-5 py-3 lg:py-3.5 bg-[#f4f6f9] border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               {isHi ? 'विभाग चुनें (7 विभाग)' : 'Clinical Departments (7)'}
             </div>
-            <div className="flex overflow-x-auto no-scrollbar lg:flex-col divide-x lg:divide-x-0 lg:divide-y divide-slate-200">
-              {SPECIALTIES_LIST.map((dept) => {
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-3 lg:p-0 lg:flex lg:flex-col lg:gap-0 lg:divide-y lg:divide-slate-200">
+              {SPECIALTIES_LIST.map((dept, index) => {
                 const Icon = DEPT_ICONS[dept.icon] || Bone;
                 const isActive = dept.id === activeDept.id;
                 const label = isHi ? dept.titleHi : dept.titleEn;
+                const isLastOdd = index === SPECIALTIES_LIST.length - 1;
 
                 return (
                   <button
                     key={dept.id}
                     type="button"
                     onClick={() => setActiveId(dept.id)}
-                    className={`flex items-center justify-between gap-3 px-4 lg:px-5 py-3.5 lg:py-4 text-left shrink-0 lg:shrink lg:w-full transition-colors cursor-pointer ${
+                    className={`min-w-0 flex items-center justify-between gap-2 lg:gap-3 px-3 lg:px-5 py-2.5 lg:py-4 text-left w-full rounded-lg lg:rounded-none border lg:border-0 transition-colors cursor-pointer min-h-11 ${
+                      isLastOdd ? 'col-span-2 sm:col-span-1 lg:col-span-auto' : ''
+                    } ${
                       isActive
-                        ? 'bg-[#0e1d5b] text-white'
-                        : 'bg-white text-slate-700 hover:bg-[#f4f6f9]'
+                        ? 'bg-[#0e1d5b] text-white border-[#0e1d5b]'
+                        : 'bg-[#f4f6f9] lg:bg-white text-slate-700 border-slate-200 hover:bg-slate-100 lg:hover:bg-[#f4f6f9]'
                     }`}
                   >
-                    <span className="flex items-center gap-3 min-w-0">
+                    <span className="flex items-center gap-2 lg:gap-3 min-w-0">
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
                           isActive ? 'text-emerald-400' : 'text-[#0f7b43]'
                         }`}
                         strokeWidth={1.75}
                       />
-                      <span className="text-xs sm:text-sm font-semibold truncate">{label}</span>
+                      <span className="text-xs sm:text-[13px] lg:text-sm font-semibold leading-snug lg:truncate">
+                        {label}
+                      </span>
                     </span>
                     <ChevronRight
                       className={`hidden lg:block w-4 h-4 shrink-0 ${
@@ -107,24 +112,24 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
           </div>
 
           {/* Right Clinical Detail Panel */}
-          <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
-            <div className="space-y-5">
+          <div className="min-w-0 lg:col-span-8 p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+            <div className="space-y-5 min-w-0">
               <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-5">
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3.5 min-w-0">
                   <div className="h-11 w-11 rounded-lg bg-[#f4f6f9] border border-slate-200 text-[#0e1d5b] flex items-center justify-center shrink-0">
                     <ActiveIcon className="w-5 h-5" strokeWidth={1.75} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <button
                       type="button"
                       onClick={() => onOpenDeptPage(activeDept.id)}
                       className="text-left group cursor-pointer"
                     >
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0e1d5b] group-hover:text-[#0f7b43]">
+                      <h3 className="font-display text-lg sm:text-2xl font-bold text-[#0e1d5b] group-hover:text-[#0f7b43] leading-snug break-words">
                         {activeTitle}
                       </h3>
                     </button>
-                    <p className="text-sm text-slate-600 mt-1">{activeOverview}</p>
+                    <p className="text-sm text-slate-600 mt-1 break-words">{activeOverview}</p>
                   </div>
                 </div>
               </div>
@@ -175,9 +180,9 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
         {/* Authentic Diagnostics Partner Showcase: Dr Lal PathLabs */}
         <div
           id="diagnostics"
-          className="mt-10 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs grid lg:grid-cols-12 items-stretch"
+          className="mt-10 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-stretch"
         >
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+          <div className="min-w-0 lg:col-span-7 p-5 sm:p-8 flex flex-col justify-center space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f7b43]">
               <FlaskConical className="w-4 h-4" strokeWidth={1.75} />
               <span>
@@ -222,7 +227,7 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-[#f4f6f9] border-t lg:border-t-0 lg:border-l border-slate-200">
+          <div className="min-w-0 lg:col-span-5 bg-[#f4f6f9] border-t lg:border-t-0 lg:border-l border-slate-200">
             <img
               src="/images/WhatsApp Image 2026-12-16 at 8.41.38 PM.jpeg"
               alt="Dr Lal PathLabs Authorised Collection Centre at Healton Hospital, Jhanjharpur"

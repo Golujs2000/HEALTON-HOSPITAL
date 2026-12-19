@@ -98,7 +98,7 @@ export default function DepartmentsPage({
       </section>
 
       <section className="py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {filtered.map((dept) => {
             const Icon = DEPT_ICONS[dept.icon] || Bone;
             const title = isHi ? dept.titleHi : dept.titleEn;
@@ -110,19 +110,19 @@ export default function DepartmentsPage({
             return (
               <div
                 key={dept.id}
-                className="bg-white rounded-xl border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-[#0e1d5b]/40 hover:shadow-xs transition-all"
+                className="min-w-0 bg-white rounded-xl border border-slate-200 p-5 sm:p-7 flex flex-col justify-between hover:border-[#0e1d5b]/40 hover:shadow-xs transition-all"
               >
-                <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-3">
+                <div className="space-y-4 min-w-0">
+                  <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => onOpenDeptPage(dept.id)}
-                      className="flex items-center gap-3.5 text-left group cursor-pointer"
+                      className="min-w-0 flex items-center gap-3.5 text-left group cursor-pointer"
                     >
                       <div className="h-11 w-11 rounded-lg bg-[#f4f6f9] border border-slate-200 text-[#0e1d5b] group-hover:bg-[#0e1d5b] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                         <Icon className="w-5 h-5" strokeWidth={1.75} />
                       </div>
-                      <h2 className="font-display text-lg sm:text-xl font-bold text-[#0e1d5b] group-hover:text-[#0f7b43] group-hover:underline">
+                      <h2 className="font-display text-lg sm:text-xl font-bold text-[#0e1d5b] group-hover:text-[#0f7b43] group-hover:underline break-words">
                         {title}
                       </h2>
                     </button>
