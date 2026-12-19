@@ -10,6 +10,8 @@ export const INITIAL_HOSPITAL_DATA = {
     phone2: '9661772013',
     whatsapp: '919325801907',
     email: 'healtonhealthcare@gmail.com',
+    facebookUrl: 'https://www.facebook.com/profile.php?id=61597988901064',
+    instagramUrl: 'https://www.instagram.com/healtonhospital/',
     addressHi: 'बाजार समिति रोड़, माँ रक्तमाला स्थान के पास, झंझारपुर, बिहार – 847404',
     addressEn: 'Bazar Samiti Road, Near Maa Raktmala Sthan, Jhanjharpur, Bihar – 847404',
     opdHoursHi: 'सोमवार से शनिवार: सुबह 9:00 से शाम 7:00 बजे तक | रविवार: सुबह 10:00 से दोपहर 2:00 बजे तक',
@@ -657,73 +659,6 @@ export const SPECIALTIES_LIST = [
         titleEn: 'Vaccination & Growth Monitoring',
         descHi: 'बच्चों को बीमारियों से बचाने वाले सभी टीके और सही खान-पान की सलाह।',
         descEn: 'Immunization schedule support and height/weight growth tracking for healthy children.',
-      },
-    ],
-  },
-  {
-    id: 'urology',
-    icon: 'Droplets',
-    image: '/images/dept-urology.jpg',
-    titleHi: 'मूत्र रोग (यूरोलॉजी)',
-    titleEn: 'Urology & Urinary Care',
-    overviewHi:
-      'पेशाब में जलन, गुर्दे की पथरी (किडनी स्टोन), पेशाब रुकने और प्रोस्टेट से जुड़ी समस्याओं का सही जाँच व इलाज।',
-    overviewEn:
-      'Diagnosis and management for urinary infections, kidney stones, prostate issues, and bladder health.',
-    detailedDescHi:
-      'पेशाब में जलन, बार-बार पेशाब लगना या कमर के पास तेज दर्द (किडनी स्टोन) को अनदेखा करने से किडनी को नुकसान हो सकता है। हिल्टन हॉस्पिटल में पेशाब की जाँच (Urine Routine & Culture), अल्ट्रासाउंड और एक्स-रे द्वारा सही कारण पता लगाकर समय पर इलाज किया जाता है।',
-    detailedDescEn:
-      'Ignoring urinary burning, recurrent infections, or flank pain from kidney stones can lead to complications. At Healton Hospital, we combine urine testing, ultrasound, and imaging to accurately diagnose urinary tract infections (UTI), kidney/bladder stones, and prostate concerns.',
-    careProcessHi: [
-      'लक्षणों की जाँच और पेशाब (Urine) टेस्ट',
-      'पथरी या प्रोस्टेट देखने के लिए अल्ट्रासाउंड (USG)',
-      'दवा और पानी-खानपान द्वारा पथरी व संक्रमण का इलाज',
-      'दोबारा पथरी न बने इसके लिए बचाव के उपाय',
-    ],
-    careProcessEn: [
-      'Clinical evaluation and urine pathology testing',
-      'Ultrasound (USG) for kidney stones or prostate size',
-      'Targeted medication and hydration management',
-      'Preventive guidance to avoid stone recurrence',
-    ],
-    itemsHi: [
-      'पेशाब में जलन, दर्द या बार-बार पेशाब आना',
-      'गुर्दे (किडनी) और पेशाब की थैली की पथरी',
-      'प्रोस्टेट व मूत्र मार्ग संक्रमण का इलाज',
-    ],
-    itemsEn: [
-      'Urinary tract infection & burning sensation',
-      'Kidney & urinary bladder stone management',
-      'Prostate & urological consultations',
-    ],
-    symptomsHi: [
-      'पेशाब करते समय तेज जलन, दर्द या खून आना',
-      'पेट या कमर के एक तरफ तेज दर्द उठना (पथरी के लक्षण)',
-      'रात में बार-बार पेशाब आना या पेशाब खुलकर न होना',
-    ],
-    symptomsEn: [
-      'Burning sensation, pain, or blood during urination',
-      'Sharp flank or lower abdominal pain (possible kidney stone)',
-      'Frequent nighttime urination or weak urine flow',
-    ],
-    treatments: [
-      {
-        titleHi: 'गुर्दे व मूत्राशय की पथरी (Kidney Stone)',
-        titleEn: 'Kidney & Bladder Stone Care',
-        descHi: 'अल्ट्रासाउंड और एक्स-रे द्वारा पथरी की जाँच करके दवा व उचित उपचार द्वारा समाधान।',
-        descEn: 'Ultrasound-guided stone evaluation and medical or procedural management.',
-      },
-      {
-        titleHi: 'मूत्र संक्रमण (UTI) व जलन का इलाज',
-        titleEn: 'Urinary Tract Infection (UTI) Clinic',
-        descHi: 'पेशाब की जाँच (Urine Test) के बाद संक्रमण और जलन का सटीक उपचार।',
-        descEn: 'Urine culture-guided treatment for recurrent urinary infections and discomfort.',
-      },
-      {
-        titleHi: 'प्रोस्टेट एवं पुरुष मूत्र रोग परामर्श',
-        titleEn: 'Prostate & Bladder Health',
-        descHi: 'बुजुर्गों में पेशाब रुकने या बार-बार आने की समस्या का जांच एवं इलाज।',
-        descEn: 'Evaluation and medical care for enlarged prostate and bladder control concerns.',
       },
     ],
   },

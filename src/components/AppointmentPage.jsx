@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarCheck, PhoneCall, Clock, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, PhoneCall, Clock, ShieldCheck } from 'lucide-react';
 import BookingSection from './BookingSection';
 
 export default function AppointmentPage({
@@ -8,78 +8,68 @@ export default function AppointmentPage({
   onCreateAppointment,
   onBackHome,
 }) {
+  const isHi = lang === 'hi';
+
   return (
     <div className="bg-white">
-      <section className="bg-gradient-to-b from-emerald-50/50 via-white to-slate-50 border-b border-slate-200 py-10 lg:py-12">
+      <section className="bg-[#f4f6f9] border-b border-slate-200 py-10 lg:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-sm font-bold cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#0e1d5b] cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4 text-[#0e1d5b]" />
-            {lang === 'hi' ? 'मुख्य पेज (Home)' : 'Back to Home'}
+            <ArrowLeft className="w-4 h-4" />
+            {isHi ? 'मुख्य पेज पर वापस जाएं' : 'Back to Home'}
           </button>
 
           <div className="max-w-3xl space-y-2">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#0f7b43]">
-              {lang === 'hi' ? 'ऑनलाइन ओपीडी पर्ची' : 'Online OPD Appointment'}
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0e1d5b]">
-              {lang === 'hi'
-                ? 'अस्पताल में नंबर लगाएं (Book Appointment)'
+            <div className="flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#0f7b43]" aria-hidden="true" />
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0f7b43]">
+                {isHi ? 'ऑनलाइन ओपीडी रजिस्ट्रेशन' : 'Online OPD Registration'}
+              </p>
+            </div>
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0e1d5b] tracking-tight">
+              {isHi
+                ? 'अस्पताल में पर्ची बुक करें'
                 : 'Book an Appointment at Healton Hospital'}
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg">
-              {lang === 'hi'
-                ? 'नीचे आसान फॉर्म भरें और तुरंत अपना टोकन नंबर (पर्ची) प्राप्त करें। आप फोन पर भी नंबर लगा सकते हैं।'
-                : 'Fill out the quick form below to receive an instant OPD Token number, or call our helpline directly.'}
+            <p className="text-slate-600 text-sm sm:text-base">
+              {isHi
+                ? 'नीचे दिया गया फॉर्म भरें और तुरंत अपना टोकन नंबर प्राप्त करें, या सीधे हेल्पलाइन पर कॉल करें।'
+                : 'Complete the form below to generate an instant OPD token slip, or call our helpline desk directly.'}
             </p>
           </div>
 
-          {/* 3 Simple Steps Strip */}
-          <div className="grid sm:grid-cols-3 gap-4">
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 flex items-start gap-3">
-              <span className="h-8 w-8 rounded-full bg-[#0e1d5b] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
-                1
-              </span>
-              <div>
-                <p className="text-sm font-bold text-[#0e1d5b]">
-                  {lang === 'hi' ? 'नाम और मोबाइल लिखें' : 'Enter Name & Mobile'}
-                </p>
-                <p className="text-xs text-slate-600 mt-0.5">
-                  {lang === 'hi' ? 'मरीज का नाम, गाँव और मोबाइल नंबर भरें' : 'Provide patient name, village, and phone'}
-                </p>
+          <div className="grid sm:grid-cols-3 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+            {[
+              {
+                num: '01',
+                title: isHi ? 'मरीज का विवरण भरें' : 'Patient Details',
+                sub: isHi ? 'नाम, मोबाइल नंबर एवं गाँव/पता' : 'Enter name, mobile, and village',
+              },
+              {
+                num: '02',
+                title: isHi ? 'विभाग एवं तारीख चुनें' : 'Select Speciality & Date',
+                sub: isHi ? 'ऑर्थो, स्पाइन, जाँच या अन्य विभाग' : 'Ortho, Spine, Lab, or other OPD',
+              },
+              {
+                num: '03',
+                title: isHi ? 'टोकन पर्ची प्राप्त करें' : 'Receive Token Slip',
+                sub: isHi ? 'प्रिंट करें या WhatsApp पर भेजें' : 'Print slip or send on WhatsApp',
+              },
+            ].map((step) => (
+              <div key={step.num} className="bg-white p-5 flex items-start gap-3.5">
+                <span className="text-xs font-bold text-[#0f7b43] bg-emerald-50 border border-emerald-200 px-2 py-1 rounded shrink-0">
+                  {step.num}
+                </span>
+                <div>
+                  <p className="text-sm font-bold text-[#0e1d5b]">{step.title}</p>
+                  <p className="text-xs text-slate-600 mt-0.5">{step.sub}</p>
+                </div>
               </div>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 flex items-start gap-3">
-              <span className="h-8 w-8 rounded-full bg-[#0f7b43] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
-                2
-              </span>
-              <div>
-                <p className="text-sm font-bold text-[#0e1d5b]">
-                  {lang === 'hi' ? 'बीमारी / विभाग चुनें' : 'Select Department'}
-                </p>
-                <p className="text-xs text-slate-600 mt-0.5">
-                  {lang === 'hi' ? 'हड्डी, बुखार, जाँच या अन्य विभाग चुनें' : 'Choose Ortho, Medicine, Diagnostics, etc.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 flex items-start gap-3">
-              <span className="h-8 w-8 rounded-full bg-[#0e1d5b] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
-                3
-              </span>
-              <div>
-                <p className="text-sm font-bold text-[#0e1d5b]">
-                  {lang === 'hi' ? 'तुरंत टोकन पर्ची पाएं' : 'Get Instant Token'}
-                </p>
-                <p className="text-xs text-slate-600 mt-0.5">
-                  {lang === 'hi' ? 'पर्ची प्रिंट करें या WhatsApp पर भेजें' : 'Print slip or share on WhatsApp'}
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -91,32 +81,25 @@ export default function AppointmentPage({
         onCreateAppointment={onCreateAppointment}
       />
 
-      {/* Helpful Info Bar */}
       <section className="pb-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Clock className="w-5 h-5 text-[#0f7b43] shrink-0" />
-              <p className="text-xs sm:text-sm font-semibold text-slate-700">
-                {lang === 'hi' ? settings.opdHoursHi : settings.opdHoursEn}
-              </p>
+          <div className="bg-[#f4f6f9] rounded-xl border border-slate-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-700">
+              <Clock className="w-4 h-4 text-[#0f7b43] shrink-0" />
+              <span>{isHi ? settings.opdHoursHi : settings.opdHoursEn}</span>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f7b43]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f7b43]">
                 <ShieldCheck className="w-4 h-4" />
-                {lang === 'hi' ? '24×7 इमरजेंसी खुली है' : '24×7 Emergency Open'}
+                {isHi ? '24×7 इमरजेंसी उपलब्ध' : '24×7 Emergency Open'}
               </span>
               <a
                 href={`tel:${settings.phone1}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#b91c1c] text-white text-xs font-semibold"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
-                {settings.phone1}
+                +91 {settings.phone1}
               </a>
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0e1d5b]">
-                <CalendarCheck className="w-4 h-4 text-[#0f7b43]" />
-                {settings.phone2}
-              </span>
             </div>
           </div>
         </div>

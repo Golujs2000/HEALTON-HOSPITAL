@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import OrthoSpineSpotlight from './components/OrthoSpineSpotlight';
 import SpecialtiesGrid from './components/SpecialtiesGrid';
 import DepartmentsPage from './components/DepartmentsPage';
 import DepartmentPage from './components/DepartmentPage';
@@ -11,6 +12,8 @@ import FacilitiesPage from './components/FacilitiesPage';
 import DoctorsPage from './components/DoctorsPage';
 import DoctorsSection from './components/DoctorsSection';
 import InteriorSection from './components/InteriorSection';
+import FaqSection from './components/FaqSection';
+import MapSection from './components/MapSection';
 import BookingSection from './components/BookingSection';
 import LocationFooter from './components/LocationFooter';
 import MobileStickyBar from './components/MobileStickyBar';
@@ -26,9 +29,12 @@ import { applyRouteSeo } from './utils/seo';
 
 function parsePathRoute() {
   const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isHi = rawPath === '/hi' || rawPath.startsWith('/hi/');
   const isEn = rawPath === '/en' || rawPath.startsWith('/en/');
-  const path = isEn ? rawPath.replace(/^\/en/, '') || '/' : rawPath;
-  const urlLang = isEn ? 'en' : 'hi';
+  let path = rawPath;
+  if (isHi) path = rawPath.replace(/^\/hi/, '') || '/';
+  else if (isEn) path = rawPath.replace(/^\/en/, '') || '/';
+  const urlLang = isHi ? 'hi' : 'en';
 
   if (path === '/admin') return { page: 'login', deptId: null, lang: urlLang };
   if (path === '/about') return { page: 'about', deptId: null, lang: urlLang };
@@ -45,7 +51,7 @@ function parsePathRoute() {
   return { page: 'home', deptId: null, lang: urlLang };
 }
 
-function getPathForPage(page, deptId = null, lang = 'hi') {
+function getPathForPage(page, deptId = null, lang = 'en') {
   let basePath = '/';
   if (page === 'about') basePath = '/about';
   else if (page === 'departments') basePath = '/department-treatment';
@@ -56,8 +62,8 @@ function getPathForPage(page, deptId = null, lang = 'hi') {
   else if (page === 'dept' && deptId) basePath = `/department/${deptId}`;
   else if (page === 'login' || page === 'admin') return '/admin';
 
-  if (lang === 'en') {
-    return basePath === '/' ? '/en' : `/en${basePath}`;
+  if (lang === 'hi') {
+    return basePath === '/' ? '/hi' : `/hi${basePath}`;
   }
   return basePath;
 }
@@ -129,7 +135,7 @@ export default function App() {
   }
 
   function handleToggleLang() {
-    const nextLang = lang === 'hi' ? 'en' : 'hi';
+    const nextLang = lang === 'en' ? 'hi' : 'en';
     setLang(nextLang);
     const targetPath = getPathForPage(route.page, route.deptId, nextLang);
     if (window.location.pathname !== targetPath) {
@@ -170,7 +176,8 @@ export default function App() {
         onToggleLang={handleToggleLang}
         settings={data.settings}
         currentPage={route.page}
-        onNavigate={(p) => navigateTo(p)}
+        currentDeptId={route.deptId}
+        onNavigate={(p, deptId) => navigateTo(p, deptId)}
         onBookClick={handleBookClick}
       />
 
@@ -206,6 +213,7 @@ export default function App() {
               preselectedDept={selectedDept}
               onCreateAppointment={handleCreateAppointment}
             />
+            <MapSection lang={lang} settings={data.settings} />
           </>
         )}
 
@@ -263,7 +271,12 @@ export default function App() {
             <HeroSection
               lang={lang}
               settings={data.settings}
-              onOpenFacilities={() => navigateTo('facilities')}
+              onNavigate={(p, deptId) => navigateTo(p, deptId)}
+              onBookClick={handleBookClick}
+            />
+            <OrthoSpineSpotlight
+              lang={lang}
+              onOpenDeptPage={(id) => navigateTo('dept', id)}
               onBookClick={handleBookClick}
             />
             <SpecialtiesGrid
@@ -279,14 +292,17 @@ export default function App() {
               doctors={data.doctors}
               settings={data.settings}
               onOpenDoctorsPage={() => navigateTo('doctors')}
+              onBookClick={handleBookClick}
             />
             <InteriorSection lang={lang} />
+            <FaqSection lang={lang} />
             <BookingSection
               lang={lang}
               settings={data.settings}
               preselectedDept={selectedDept}
               onCreateAppointment={handleCreateAppointment}
             />
+            <MapSection lang={lang} settings={data.settings} />
           </>
         )}
       </main>
@@ -295,6 +311,7 @@ export default function App() {
         lang={lang}
         settings={data.settings}
         onOpenAdmin={() => navigateTo('login')}
+        onNavigate={(p, deptId) => navigateTo(p, deptId)}
       />
       <MobileStickyBar lang={lang} settings={data.settings} onBookClick={handleBookClick} />
     </div>

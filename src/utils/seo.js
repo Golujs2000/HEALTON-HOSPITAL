@@ -32,12 +32,12 @@ const ROUTE_SEO = {
     hi: {
       title: 'विभाग एवं इलाज | हिल्टन हॉस्पिटल झंझारपुर',
       description:
-        'हिल्टन हॉस्पिटल झंझारपुर के सभी विभाग: हड्डी व जोड़ रोग, ट्रॉमा, स्पाइन, जाँच घर (X-Ray, USG, ECG), जनरल मेडिसिन, स्त्री एवं प्रसूति रोग, बाल रोग और मूत्र रोग।',
+        'हिल्टन हॉस्पिटल झंझारपुर के सभी विभाग: हड्डी व जोड़ रोग, ट्रॉमा, स्पाइन, जाँच घर (X-Ray, USG, ECG), जनरल मेडिसिन, स्त्री एवं प्रसूति रोग और बाल रोग।',
     },
     en: {
       title: 'Departments & Treatments | Healton Hospital Jhanjharpur',
       description:
-        'Explore all departments at Healton Hospital Jhanjharpur: Orthopaedic, Trauma, Spine, Diagnostics (X-Ray, USG, ECG), General Medicine, Gyne & Obs, Child Care & Urology.',
+        'Explore all departments at Healton Hospital Jhanjharpur: Orthopaedic, Trauma, Spine, Diagnostics (X-Ray, USG, ECG), General Medicine, Gyne & Obs & Child Care.',
     },
   },
   doctors: {
@@ -203,18 +203,6 @@ const DEPT_SEO = {
         'Newborn care, childhood fever treatment, growth monitoring & complete vaccination at Healton Hospital Paediatrics OPD, Jhanjharpur.',
     },
   },
-  urology: {
-    hi: {
-      title: 'मूत्र रोग व गुर्दे की पथरी इलाज झंझारपुर | यूरोलॉजी – हिल्टन हॉस्पिटल',
-      description:
-        'पेशाब में जलन, गुर्दे की पथरी (किडनी स्टोन), यूटीआई (UTI) और प्रोस्टेट की समस्या का सही जाँच व इलाज — हिल्टन हॉस्पिटल झंझारपुर।',
-    },
-    en: {
-      title: 'Urology & Kidney Stone Care in Jhanjharpur | Healton Hospital',
-      description:
-        'Treatment for kidney stones, urinary tract infection (UTI), burning urination & prostate concerns at Healton Hospital, Jhanjharpur.',
-    },
-  },
 };
 
 function upsertMeta(attrName, attrValue, content) {
@@ -245,22 +233,22 @@ function removeHreflangs() {
   document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
 }
 
-export function applyRouteSeo(route, lang = 'hi') {
+export function applyRouteSeo(route, lang = 'en') {
   const routeEntry = ROUTE_SEO[route.page] || ROUTE_SEO.home;
   let basePath = routeEntry.path;
-  let copy = routeEntry[lang] || routeEntry.hi;
+  let copy = routeEntry[lang] || routeEntry.en;
 
   if (route.page === 'dept' && route.deptId) {
     basePath = `/department/${route.deptId}`;
     const deptEntry = DEPT_SEO[route.deptId];
     if (deptEntry) {
-      copy = deptEntry[lang] || deptEntry.hi;
+      copy = deptEntry[lang] || deptEntry.en;
     }
   }
 
-  const hiPath = basePath;
-  const enPath = basePath === '/' ? '/en' : `/en${basePath}`;
-  const currentPath = lang === 'en' && !routeEntry.noindex ? enPath : hiPath;
+  const enPath = basePath;
+  const hiPath = basePath === '/' ? '/hi' : `/hi${basePath}`;
+  const currentPath = lang === 'hi' && !routeEntry.noindex ? hiPath : enPath;
   const canonicalUrl = `${BASE_URL}${currentPath}`;
 
   document.documentElement.lang = lang;
@@ -270,14 +258,14 @@ export function applyRouteSeo(route, lang = 'hi') {
   upsertMeta('property', 'og:title', copy.title);
   upsertMeta('property', 'og:description', copy.description);
   upsertMeta('property', 'og:url', canonicalUrl);
-  upsertMeta('property', 'og:locale', lang === 'en' ? 'en_IN' : 'hi_IN');
+  upsertMeta('property', 'og:locale', lang === 'hi' ? 'hi_IN' : 'en_IN');
   upsertLink('canonical', canonicalUrl);
 
   if (routeEntry.noindex) {
     removeHreflangs();
   } else {
-    upsertLink('alternate', `${BASE_URL}${hiPath}`, 'hi');
     upsertLink('alternate', `${BASE_URL}${enPath}`, 'en');
-    upsertLink('alternate', `${BASE_URL}${hiPath}`, 'x-default');
+    upsertLink('alternate', `${BASE_URL}${hiPath}`, 'hi');
+    upsertLink('alternate', `${BASE_URL}${enPath}`, 'x-default');
   }
 }

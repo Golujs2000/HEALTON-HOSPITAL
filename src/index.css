@@ -5,7 +5,9 @@
     color-scheme: light;
     --healton-navy: #0e1d5b;
     --healton-green: #0f7b43;
-    --healton-surface: #f8fafc;
+    --healton-crimson: #b91c1c;
+    --healton-alabaster: #f4f6f9;
+    --healton-border: #e2e8f0;
   }
 
   html,
@@ -14,6 +16,7 @@
     color: #0f172a;
     overflow-x: clip;
     font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1,
