@@ -1,6 +1,6 @@
-const BASE_URL = 'https://healtonhospital.com';
+export const BASE_URL = 'https://healtonhospital.com';
 
-const ROUTE_SEO = {
+export const ROUTE_SEO = {
   home: {
     path: '/',
     hi: {
@@ -118,7 +118,7 @@ const ROUTE_SEO = {
   },
 };
 
-const DEPT_SEO = {
+export const DEPT_SEO = {
   ortho: {
     hi: {
       title: 'हड्डी व जोड़ रोग अस्पताल झंझारपुर | फ्रैक्चर व घुटना इलाज – हिल्टन हॉस्पिटल',
@@ -233,6 +233,38 @@ function removeHreflangs() {
   document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
 }
 
+export function getPathForPage(page, deptId = null, lang = 'en') {
+  let basePath = '/';
+  if (page === 'about') basePath = '/about';
+  else if (page === 'departments') basePath = '/department-treatment';
+  else if (page === 'facilities') basePath = '/facilities';
+  else if (page === 'doctors') basePath = '/doctors';
+  else if (page === 'contact') basePath = '/contact';
+  else if (page === 'appointment') basePath = '/appointment';
+  else if (page === 'dept' && deptId) basePath = `/department/${deptId}`;
+  else if (page === 'login' || page === 'admin') return '/admin';
+
+  if (lang === 'hi') {
+    return basePath === '/' ? '/hi' : `/hi${basePath}`;
+  }
+  return basePath;
+}
+
+function upsertJsonLd(id, data) {
+  let el = document.head.querySelector(`script[data-seo-id="${id}"]`);
+  if (!data) {
+    if (el) el.remove();
+    return;
+  }
+  if (!el) {
+    el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.setAttribute('data-seo-id', id);
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(data);
+}
+
 export function applyRouteSeo(route, lang = 'en') {
   const routeEntry = ROUTE_SEO[route.page] || ROUTE_SEO.home;
   let basePath = routeEntry.path;
@@ -250,6 +282,7 @@ export function applyRouteSeo(route, lang = 'en') {
   const hiPath = basePath === '/' ? '/hi' : `/hi${basePath}`;
   const currentPath = lang === 'hi' && !routeEntry.noindex ? hiPath : enPath;
   const canonicalUrl = `${BASE_URL}${currentPath}`;
+  const ogImage = `${BASE_URL}/images/hospital-front.jpg`;
 
   document.documentElement.lang = lang;
   document.title = copy.title;
@@ -258,14 +291,61 @@ export function applyRouteSeo(route, lang = 'en') {
   upsertMeta('property', 'og:title', copy.title);
   upsertMeta('property', 'og:description', copy.description);
   upsertMeta('property', 'og:url', canonicalUrl);
+  upsertMeta('property', 'og:image', ogImage);
   upsertMeta('property', 'og:locale', lang === 'hi' ? 'hi_IN' : 'en_IN');
+  upsertMeta('name', 'twitter:title', copy.title);
+  upsertMeta('name', 'twitter:description', copy.description);
+  upsertMeta('name', 'twitter:image', ogImage);
   upsertLink('canonical', canonicalUrl);
 
   if (routeEntry.noindex) {
     removeHreflangs();
+    upsertJsonLd('breadcrumb', null);
   } else {
     upsertLink('alternate', `${BASE_URL}${enPath}`, 'en');
     upsertLink('alternate', `${BASE_URL}${hiPath}`, 'hi');
     upsertLink('alternate', `${BASE_URL}${enPath}`, 'x-default');
+
+    if (route.page === 'home') {
+      upsertJsonLd('breadcrumb', null);
+    } else {
+      const homeLabel = lang === 'hi' ? 'होम' : 'Home';
+      const items = [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: homeLabel,
+          item: `${BASE_URL}${lang === 'hi' ? '/hi' : '/'}`,
+        },
+      ];
+
+      if (route.page === 'dept' && route.deptId) {
+        items.push({
+          '@type': 'ListItem',
+          position: 2,
+          name: lang === 'hi' ? 'विभाग एवं इलाज' : 'Specialities & Treatments',
+          item: `${BASE_URL}${getPathForPage('departments', null, lang)}`,
+        });
+        items.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: copy.title.split('|')[0].trim(),
+          item: canonicalUrl,
+        });
+      } else {
+        items.push({
+          '@type': 'ListItem',
+          position: 2,
+          name: copy.title.split('|')[0].trim(),
+          item: canonicalUrl,
+        });
+      }
+
+      upsertJsonLd('breadcrumb', {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items,
+      });
+    }
   }
 }

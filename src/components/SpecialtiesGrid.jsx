@@ -14,6 +14,7 @@ import {
   FlaskConical,
 } from 'lucide-react';
 import { SPECIALTIES_LIST } from '../data/initialHospitalData';
+import { getPathForPage } from '../utils/seo';
 
 const DEPT_ICONS = {
   Bone,
@@ -157,14 +158,19 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-4 border-t border-slate-200">
-              <button
-                type="button"
-                onClick={() => onOpenDeptPage(activeDept.id)}
+              <a
+                href={getPathForPage('dept', activeDept.id, lang)}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onOpenDeptPage(activeDept.id);
+                  }
+                }}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#0e1d5b] hover:bg-[#162a7a] text-white text-sm font-semibold transition-colors cursor-pointer min-h-11"
               >
                 {isHi ? 'पूरा विभाग पेज देखें' : 'View Full Department Page'}
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
 
               <button
                 type="button"
@@ -231,6 +237,8 @@ export default function SpecialtiesGrid({ lang, onSelectDept, onOpenDeptPage }) 
             <img
               src="/images/WhatsApp Image 2026-12-16 at 8.41.38 PM.jpeg"
               alt="Dr Lal PathLabs Authorised Collection Centre at Healton Hospital, Jhanjharpur"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full min-h-56 max-h-80 lg:max-h-none object-cover"
             />
           </div>

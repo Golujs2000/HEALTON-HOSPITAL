@@ -1,5 +1,6 @@
 import { MapPin, PhoneCall, Mail, Clock, ShieldCheck } from 'lucide-react';
 import { SPECIALTIES_LIST } from '../data/initialHospitalData';
+import { getPathForPage } from '../utils/seo';
 
 export default function LocationFooter({ lang, settings, onOpenAdmin, onNavigate }) {
   const isHi = lang === 'hi';
@@ -85,13 +86,18 @@ export default function LocationFooter({ lang, settings, onOpenAdmin, onNavigate
             <ul className="space-y-2 text-sm text-slate-600">
               {quickLinks.map((item) => (
                 <li key={item.page}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate?.(item.page)}
+                  <a
+                    href={getPathForPage(item.page, null, lang)}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        onNavigate?.(item.page);
+                      }
+                    }}
                     className="hover:text-[#0f7b43] transition-colors text-left cursor-pointer"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -105,13 +111,18 @@ export default function LocationFooter({ lang, settings, onOpenAdmin, onNavigate
             <ul className="space-y-2 text-sm text-slate-600">
               {SPECIALTIES_LIST.map((dept) => (
                 <li key={dept.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate?.('dept', dept.id)}
+                  <a
+                    href={getPathForPage('dept', dept.id, lang)}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        onNavigate?.('dept', dept.id);
+                      }
+                    }}
                     className="hover:text-[#0f7b43] transition-colors text-left cursor-pointer"
                   >
                     {isHi ? dept.titleHi : dept.titleEn}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

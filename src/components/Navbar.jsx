@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PhoneCall, Calendar, Languages, MapPin, Menu, X, ShieldCheck } from 'lucide-react';
+import { getPathForPage } from '../utils/seo';
 
 const NAV_COPY = {
   hi: {
@@ -108,9 +109,12 @@ export default function Navbar({
         : 'text-slate-700 border-transparent hover:bg-slate-50'
     }`;
 
-  function handleNav(page, deptId = null) {
-    setMobileMenuOpen(false);
-    onNavigate(page, deptId);
+  function handleNavClick(e, page, deptId = null) {
+    if (e && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      setMobileMenuOpen(false);
+      onNavigate(page, deptId);
+    }
   }
 
   return (
@@ -167,9 +171,9 @@ export default function Navbar({
 
       {/* Main Architectural Navigation Bar (Official Logo Preserved) */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 sm:min-h-[76px] py-2 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => handleNav('home')}
+        <a
+          href={getPathForPage('home', null, lang)}
+          onClick={(e) => handleNavClick(e, 'home')}
           className="flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer min-w-0 shrink-0"
         >
           <img
@@ -185,35 +189,38 @@ export default function Navbar({
               {n.tagline}
             </p>
           </div>
-        </button>
+        </a>
 
         {/* Desktop Links */}
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
           {navItems.map((item) => (
-            <button
+            <a
               key={item.id}
-              type="button"
-              onClick={() => handleNav(item.page, item.deptId)}
+              href={getPathForPage(item.page, item.deptId, lang)}
+              onClick={(e) => handleNavClick(e, item.page, item.deptId)}
               className={desktopLinkClass(item.active)}
             >
               {item.label}
-            </button>
+            </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onBookClick();
+          <a
+            href={getPathForPage('appointment', null, lang)}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                onBookClick();
+              }
             }}
             className="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-lg bg-[#0f7b43] hover:bg-[#0c6637] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer min-h-11"
           >
             <Calendar className="w-4 h-4 shrink-0" />
             <span className="hidden sm:inline">{n.book}</span>
             <span className="sm:hidden">{n.bookShort}</span>
-          </button>
+          </a>
 
           <button
             type="button"
@@ -232,14 +239,14 @@ export default function Navbar({
         <div className="lg:hidden bg-white border-t border-slate-200 shadow-lg">
           <nav className="max-w-7xl mx-auto px-4 py-3 grid sm:grid-cols-2 gap-1">
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNav(item.page, item.deptId)}
+                href={getPathForPage(item.page, item.deptId, lang)}
+                onClick={(e) => handleNavClick(e, item.page, item.deptId)}
                 className={mobileLinkClass(item.active)}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </nav>
 

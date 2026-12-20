@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 const FAQS = [
@@ -37,6 +37,29 @@ const FAQS = [
 export default function FaqSection({ lang }) {
   const isHi = lang === 'hi';
   const [openIndex, setOpenIndex] = useState(0);
+
+  useEffect(() => {
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((item) => ({
+        '@type': 'Question',
+        name: isHi ? item.qHi : item.qEn,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: isHi ? item.aHi : item.aEn,
+        },
+      })),
+    };
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.setAttribute('data-seo-id', 'faq');
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, [isHi]);
 
   return (
     <section id="faq" className="py-14 lg:py-20 bg-white border-b border-slate-200">

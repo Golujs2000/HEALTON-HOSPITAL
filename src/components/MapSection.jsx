@@ -62,6 +62,17 @@ export default function MapSection({ lang, settings }) {
             className="w-full h-72 sm:h-96 lg:h-[420px] border-0 block"
           />
         </div>
+
+        <div className="mt-6 bg-[#f4f6f9] rounded-xl border border-slate-200 p-5 sm:p-6">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0f7b43] mb-2">
+            {isHi ? 'प्रमुख सेवा क्षेत्र' : 'Areas We Serve'}
+          </p>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            {isHi
+              ? 'बाजार समिति रोड़ (माँ रक्तमाला स्थान के पास), झंझारपुर स्थित हिल्टन हॉस्पिटल झंझारपुर के साथ-साथ मधुबनी, फूलपरास, मधेपुर, अंधराठाढ़ी, लखनौर, घनश्यामपुर, तमुरिया और पंडौल के मरीजों को 24×7 आपातकालीन व विशेषज्ञ चिकित्सा सेवा प्रदान करता है।'
+              : 'Located on Bazar Samiti Road near Maa Raktmala Sthan, Healton Hospital serves patients across Jhanjharpur, Madhubani, Phulparas, Madhepur, Andhratharhi, Lakhnaur, Ghanshyampur, Tamuria, and Pandaul with 24×7 emergency and specialist care.'}
+          </p>
+        </div>
       </div>
     </section>
   );

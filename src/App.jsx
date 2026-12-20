@@ -1,15 +1,8 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import OrthoSpineSpotlight from './components/OrthoSpineSpotlight';
 import SpecialtiesGrid from './components/SpecialtiesGrid';
-import DepartmentsPage from './components/DepartmentsPage';
-import DepartmentPage from './components/DepartmentPage';
-import AboutPage from './components/AboutPage';
-import ContactPage from './components/ContactPage';
-import AppointmentPage from './components/AppointmentPage';
-import FacilitiesPage from './components/FacilitiesPage';
-import DoctorsPage from './components/DoctorsPage';
 import DoctorsSection from './components/DoctorsSection';
 import InteriorSection from './components/InteriorSection';
 import FaqSection from './components/FaqSection';
@@ -17,15 +10,23 @@ import MapSection from './components/MapSection';
 import BookingSection from './components/BookingSection';
 import LocationFooter from './components/LocationFooter';
 import MobileStickyBar from './components/MobileStickyBar';
-import AdminLogin from './components/admin/AdminLogin';
-import AdminDashboard from './components/admin/AdminDashboard';
 import {
   generateTokenNumber,
   loadHospitalDataSync,
   saveHospitalData,
   trySyncFromLocalDevFile,
 } from './utils/localFileStore';
-import { applyRouteSeo } from './utils/seo';
+import { applyRouteSeo, getPathForPage } from './utils/seo';
+
+const DepartmentsPage = lazy(() => import('./components/DepartmentsPage'));
+const DepartmentPage = lazy(() => import('./components/DepartmentPage'));
+const AboutPage = lazy(() => import('./components/AboutPage'));
+const ContactPage = lazy(() => import('./components/ContactPage'));
+const AppointmentPage = lazy(() => import('./components/AppointmentPage'));
+const FacilitiesPage = lazy(() => import('./components/FacilitiesPage'));
+const DoctorsPage = lazy(() => import('./components/DoctorsPage'));
+const AdminLogin = lazy(() => import('./components/admin/AdminLogin'));
+const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
 
 function parsePathRoute() {
   const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -49,23 +50,6 @@ function parsePathRoute() {
     return { page: 'dept', deptId: path.replace('/department/', ''), lang: urlLang };
   }
   return { page: 'home', deptId: null, lang: urlLang };
-}
-
-function getPathForPage(page, deptId = null, lang = 'en') {
-  let basePath = '/';
-  if (page === 'about') basePath = '/about';
-  else if (page === 'departments') basePath = '/department-treatment';
-  else if (page === 'facilities') basePath = '/facilities';
-  else if (page === 'doctors') basePath = '/doctors';
-  else if (page === 'contact') basePath = '/contact';
-  else if (page === 'appointment') basePath = '/appointment';
-  else if (page === 'dept' && deptId) basePath = `/department/${deptId}`;
-  else if (page === 'login' || page === 'admin') return '/admin';
-
-  if (lang === 'hi') {
-    return basePath === '/' ? '/hi' : `/hi${basePath}`;
-  }
-  return basePath;
 }
 
 export default function App() {
@@ -149,23 +133,27 @@ export default function App() {
 
   if (route.page === 'login') {
     return (
-      <AdminLogin
-        expectedPin={data.settings.adminPin}
-        onSuccess={() => setRoute({ page: 'admin', deptId: null })}
-        onCancel={() => navigateTo('home')}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-[#f4f6f9]" />}>
+        <AdminLogin
+          expectedPin={data.settings.adminPin}
+          onSuccess={() => setRoute({ page: 'admin', deptId: null })}
+          onCancel={() => navigateTo('home')}
+        />
+      </Suspense>
     );
   }
 
   if (route.page === 'admin') {
     return (
-      <AdminDashboard
-        data={data}
-        onUpdateData={handleUpdateData}
-        onCreateAppointment={handleCreateAppointment}
-        onBackToSite={() => navigateTo('home')}
-        onLogout={() => setRoute({ page: 'login', deptId: null })}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-[#f4f6f9]" />}>
+        <AdminDashboard
+          data={data}
+          onUpdateData={handleUpdateData}
+          onCreateAppointment={handleCreateAppointment}
+          onBackToSite={() => navigateTo('home')}
+          onLogout={() => setRoute({ page: 'login', deptId: null })}
+        />
+      </Suspense>
     );
   }
 
@@ -182,7 +170,8 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {route.page === 'departments' && (
+        <Suspense fallback={<div className="min-h-[50vh] bg-white" />}>
+          {route.page === 'departments' && (
           <DepartmentsPage
             lang={lang}
             onOpenDeptPage={(id) => navigateTo('dept', id)}
@@ -305,6 +294,7 @@ export default function App() {
             <MapSection lang={lang} settings={data.settings} />
           </>
         )}
+        </Suspense>
       </main>
 
       <LocationFooter

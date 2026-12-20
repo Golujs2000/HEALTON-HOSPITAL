@@ -123,6 +123,8 @@ export default function HeroSection({ lang, settings, onNavigate, onBookClick })
                 <img
                   src="/images/hospital-front.jpg"
                   alt="Healton Hospital Building at Bazar Samiti Road, Jhanjharpur"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full aspect-[16/10] object-cover"
                 />
                 <figcaption className="px-4 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">

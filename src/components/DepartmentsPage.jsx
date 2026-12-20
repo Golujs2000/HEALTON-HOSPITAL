@@ -14,6 +14,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { SPECIALTIES_LIST } from '../data/initialHospitalData';
+import { getPathForPage } from '../utils/seo';
 
 const DEPT_ICONS = {
   Bone,
@@ -147,14 +148,19 @@ export default function DepartmentsPage({
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-200 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onOpenDeptPage(dept.id)}
+                  <a
+                    href={getPathForPage('dept', dept.id, lang)}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        onOpenDeptPage(dept.id);
+                      }
+                    }}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#0e1d5b] hover:bg-[#162a7a] text-white text-xs sm:text-sm font-semibold cursor-pointer"
                   >
                     {isHi ? 'विस्तार से देखें' : 'View Department'}
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </a>
 
                   <button
                     type="button"

@@ -16,6 +16,7 @@ import {
   FlaskConical,
 } from 'lucide-react';
 import { SPECIALTIES_LIST } from '../data/initialHospitalData';
+import { getPathForPage } from '../utils/seo';
 
 const DEPT_ICONS = {
   Bone,
@@ -202,6 +203,8 @@ export default function DepartmentPage({
                 <img
                   src="/images/WhatsApp Image 2026-12-16 at 8.41.38 PM.jpeg"
                   alt="Dr Lal PathLabs Authorised Collection Centre at Healton Hospital"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full min-h-56 max-h-80 lg:max-h-none object-cover"
                 />
               </div>
@@ -234,10 +237,15 @@ export default function DepartmentPage({
               {SPECIALTIES_LIST.map((other) => {
                 const isCurrent = other.id === dept.id;
                 return (
-                  <button
+                  <a
                     key={other.id}
-                    type="button"
-                    onClick={() => onSwitchDept(other.id)}
+                    href={getPathForPage('dept', other.id, lang)}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        onSwitchDept(other.id);
+                      }
+                    }}
                     className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer shrink-0 ${
                       isCurrent
                         ? 'bg-[#0e1d5b] text-white border-[#0e1d5b]'
@@ -245,7 +253,7 @@ export default function DepartmentPage({
                     }`}
                   >
                     {isHi ? other.titleHi : other.titleEn}
-                  </button>
+                  </a>
                 );
               })}
             </div>
